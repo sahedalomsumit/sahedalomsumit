@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ContactSection from '../components/ContactSection'
+import ProjectGallery from '../components/ProjectGallery'
 import { fetchProjectBySlug, fetchAdjacentProjects } from '../lib/supabase'
 import { useSEO } from '../hooks/useSEO'
 
@@ -10,6 +11,9 @@ export default function ProjectDetail() {
   const [project, setProject] = useState(null)
   const [adjacent, setAdjacent] = useState({ prev: null, next: null })
   const [loading, setLoading] = useState(true)
+  const isPlayStore = project?.liveUrl?.startsWith('https://play.google.com/store/apps/')
+  const isChromeStore = project?.liveUrl?.startsWith('https://chromewebstore.google.com/')
+  const isGitHub = project?.liveUrl?.startsWith('https://github.com/')
 
   useSEO({
     title: project ? `${project.title} — Case Study` : 'Project Detail',
@@ -125,7 +129,7 @@ export default function ProjectDetail() {
                     color: 'var(--hire-btn-text)',
                   }}
                 >
-                  <span>Visit Live Project</span>
+                  <span>{isPlayStore ? 'Get it on Google Play' : isChromeStore ? 'Install from Chrome Web Store' : isGitHub ? 'View Source on GitHub' : 'Visit Live Project'}</span>
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -138,18 +142,24 @@ export default function ProjectDetail() {
         {/* Hero Showcase Image */}
         <div className="pt-8">
           <RevealOnScroll>
-            <div className="aspect-[16/9] bento-card overflow-hidden relative border shadow-2xl mb-16 rounded-3xl"
+            <div className="bento-card overflow-hidden relative border shadow-2xl mb-16 rounded-3xl"
                  style={{ borderColor: 'var(--border)' }}>
               <img
                 src={project.thumbnailUrl}
                 alt={`${project.title} - Showcase Presentation`}
                 fetchpriority="high"
                 decoding="async"
-                className="object-cover w-full h-full"
+                className="object-contain w-full h-auto"
               />
             </div>
           </RevealOnScroll>
         </div>
+
+        {project.galleryUrls?.length > 0 && (
+          <RevealOnScroll>
+            <ProjectGallery key={project.slug || slug} images={project.galleryUrls} title={project.title} />
+          </RevealOnScroll>
+        )}
 
         {/* Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">

@@ -5,6 +5,15 @@ import packageMetadata from "../../package.json";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const buildVersion = packageMetadata.version;
+  const personalProjects = [
+    { slug: "salah-tracker-app", title: "Salah Tracker" },
+    { slug: "money-tracker-app", title: "Money Tracker" },
+    { slug: "my-own-vocabulary", title: "My Own Vocabulary" },
+    { slug: "document-viewer", title: "Document Viewer" },
+    { slug: "app-blocker-pro", title: "App Blocker Pro" },
+    { slug: "map-harvest", title: "Map Harvest" },
+    { slug: "detect-web-technology", title: "Detect Web Technology" },
+  ];
 
   return (
     <footer className="site-footer py-20 relative overflow-hidden" style={{ backgroundColor: 'var(--topbar-bg)' }}>
@@ -139,45 +148,22 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Digital Products Column */}
+        {/* Apps & Extensions Column */}
         <div>
           <h4 className="text-xs font-mono font-bold uppercase tracking-wider mb-6 text-emerald-400">
-            Digital Products
+            Apps & Extensions
           </h4>
           <ul className="space-y-3 text-xs" style={{ color: 'var(--text-muted)' }}>
-            <li>
-              <a
-                href="https://play.google.com/store/apps/details?id=com.sahed.salah_tracker"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors flex items-center gap-1"
-              >
-                <span>Salah Tracker App</span>
-                <span className="text-[10px] opacity-60">↗</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://spagrow.sahedalomsumit.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors flex items-center gap-1"
-              >
-                <span>Spa Grow System</span>
-                <span className="text-[10px] opacity-60">↗</span>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://sahedalomsumit.github.io/outreach-os/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors flex items-center gap-1"
-              >
-                <span>Outreach OS</span>
-                <span className="text-[10px] opacity-60">↗</span>
-              </a>
-            </li>
+            {personalProjects.map(project => (
+              <li key={project.slug}>
+                <Link
+                  to={`/work/${project.slug}`}
+                  className="hover:text-violet-400 transition-colors"
+                >
+                  {project.title}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -211,10 +197,20 @@ export default function Footer() {
             </li>
             <li>
               <a
+                href="mailto:sahedalomsumit@gmail.com"
+                className="hover:underline transition-colors flex items-center gap-1 font-semibold"
+                style={{ color: 'var(--primary)' }}
+              >
+                <span>Email</span>
+                <span className="text-[10px] opacity-60">↗</span>
+              </a>
+            </li>
+            <li>
+              <a
                 href="https://wa.me/358415765539"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-emerald-400 transition-colors flex items-center gap-1 text-emerald-400"
+                className="hover:text-white transition-colors flex items-center gap-1"
               >
                 <span>WhatsApp</span>
                 <span className="text-[10px] opacity-60">↗</span>
