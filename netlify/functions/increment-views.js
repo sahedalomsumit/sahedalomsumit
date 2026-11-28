@@ -1,4 +1,5 @@
 import { createClient } from '@sanity/client'
+import { BLOG_ENABLED } from '../../src/config/blog.js'
 
 const projectId = process.env.VITE_SANITY_PROJECT_ID || process.env.SANITY_PROJECT_ID || 'vbkdnotg'
 const dataset = process.env.VITE_SANITY_DATASET || process.env.SANITY_DATASET || 'production'
@@ -6,6 +7,14 @@ const apiVersion = process.env.VITE_SANITY_API_VERSION || '2024-03-01'
 const token = process.env.SANITY_API_WRITE_TOKEN || process.env.VITE_SANITY_API_WRITE_TOKEN
 
 export async function handler(event) {
+  if (!BLOG_ENABLED) {
+    return {
+      statusCode: 404,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'Not Found' }),
+    }
+  }
+
   if (event.httpMethod !== 'POST') {
     return {
       statusCode: 405,

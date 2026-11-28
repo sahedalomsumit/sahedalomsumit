@@ -2,4 +2,5 @@
 /portfolio    /work         301
 /quote        /estimate     301
 /spa-burn     /spa-bern     301
+/api/views    /.netlify/functions/increment-views  200
 /*            /index.html   200
