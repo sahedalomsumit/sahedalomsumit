@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { supabase } from "../lib/supabase";
+import { BLOG_ENABLED } from "../config/blog.js";
 
 // ════════════════════════════════════════════════════
 //  🤖 AI CONFIGURATION
@@ -80,10 +81,10 @@ A: SEO is built into every project — meta tags, semantic HTML, Core Web Vitals
 Q: Do you build custom web applications?
 A: Yes. React, Node.js, Express.js, Tailwind CSS, Supabase, SQL — full custom apps when no-code isn't the right fit.
 
-Q: Do you write technical articles or have a blog?
+${BLOG_ENABLED ? `Q: Do you write technical articles or have a blog?
 A: Yes! Visit the /blog section on my site to read my deep dives on AI-enhanced design engineering, bento-grid conversion architecture, Supabase real-time systems, and tactile micro-interactions.
 
-DESIGN & DEVELOPMENT PROCESS
+` : ''}DESIGN & DEVELOPMENT PROCESS
 Q: What is your design process?
 A: 8 steps: (1) Discovery, (2) Research & Solution, (3) Gather Content, (4) Design System & Components, (5) Wireframing, (6) Visual Design in Figma, (7) Prototyping, (8) Developer Handoff.
 

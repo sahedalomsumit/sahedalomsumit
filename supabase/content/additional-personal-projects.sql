@@ -81,7 +81,7 @@ VALUES (
   'Productivity',
   'https://play.google.com/store/apps/details?id=com.sahed.app_blocker_pro',
   '/img/portfolio/app-blocker-pro-showcase.jpg',
-  ARRAY['/img/portfolio/app-blocker-pro-screen-4.jpeg', '/img/portfolio/app-blocker-pro-screen-5.jpeg', '/img/portfolio/app-blocker-pro-screen-2.jpeg', '/img/portfolio/app-blocker-pro-screen-7.jpeg', '/img/portfolio/app-blocker-pro-screen-3.jpeg', '/img/portfolio/app-blocker-pro-screen-8.jpeg'],
+  ARRAY['/img/portfolio/app-blocker-pro-screen-1.jpeg', '/img/portfolio/app-blocker-pro-screen-2.jpeg', '/img/portfolio/app-blocker-pro-screen-3.jpeg', '/img/portfolio/app-blocker-pro-screen-4.jpeg', '/img/portfolio/app-blocker-pro-screen-5.jpeg', '/img/portfolio/app-blocker-pro-screen-6.jpeg', '/img/portfolio/app-blocker-pro-screen-7.jpeg', '/img/portfolio/app-blocker-pro-screen-8.jpeg'],
   '2026', false, 28
 )
 ON CONFLICT (slug) DO UPDATE SET

@@ -3,6 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { fallbackBlogPosts } from '../src/data/blogPosts.js'
+import { BLOG_ENABLED } from '../src/config/blog.js'
 
 const SITE_URL = 'https://sahedalomsumit.com'
 const SUPABASE_URL = 'https://zcfvrxvttbyhmemdyxfw.supabase.co'
@@ -11,6 +12,18 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DIST_DIR = path.join(__dirname, '../dist')
 const INDEX_HTML_PATH = path.join(DIST_DIR, 'index.html')
+const REDIRECTS_PATH = path.join(__dirname, '../public/_redirects')
+
+function writeRedirects() {
+  const redirects = fs.readFileSync(REDIRECTS_PATH, 'utf-8')
+  const disabledBlogRoutes = ['/blog', '/blog/*', '/sanity', '/sanity/*']
+    .map(route => `${route} /index.html 404!`)
+    .join('\n')
+  fs.writeFileSync(
+    path.join(DIST_DIR, '_redirects'),
+    BLOG_ENABLED ? redirects : `${disabledBlogRoutes}\n${redirects}`
+  )
+}
 
 function escapeHtml(str) {
   if (!str) return ''
@@ -55,18 +68,7 @@ function setOrReplaceMeta(html, attr, name, content) {
   return html.replace('</head>', `    ${newTag}\n  </head>`)
 }
 
-async function generateSocialPages() {
-  console.log('--- GENERATING STATIC SOCIAL PREVIEW PAGES ---')
-
-  if (!fs.existsSync(INDEX_HTML_PATH)) {
-    console.error(`ERROR: ${INDEX_HTML_PATH} does not exist. Run vite build first.`)
-    process.exit(1)
-  }
-
-  const baseHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf-8')
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-
-  // 1. Fetch Blog Posts from Sanity CMS
+async function generateBlogSocialPages(baseHtml) {
   let posts = []
   try {
     const sanityUrl = `https://vbkdnotg.api.sanity.io/v2024-03-01/data/query/production?query=${encodeURIComponent('*[_type == "post" && defined(slug.current)]{ "slug": slug.current, title, excerpt, "cover_image": coalesce(coverImage.asset->url, coverImage), "published_at": publishedAt, "author_name": authorName }')}`
@@ -171,8 +173,25 @@ async function generateSocialPages() {
     fs.writeFileSync(path.join(targetDir, 'index.html'), pageHtml)
     fs.writeFileSync(path.join(DIST_DIR, 'blog', `${slug}.html`), pageHtml)
   }
+}
 
-  // 2. Also pre-render project work case studies
+async function generateSocialPages() {
+  console.log('--- GENERATING STATIC SOCIAL PREVIEW PAGES ---')
+
+  if (!fs.existsSync(INDEX_HTML_PATH)) {
+    console.error(`ERROR: ${INDEX_HTML_PATH} does not exist. Run vite build first.`)
+    process.exit(1)
+  }
+
+  const baseHtml = fs.readFileSync(INDEX_HTML_PATH, 'utf-8')
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  writeRedirects()
+
+  if (BLOG_ENABLED) {
+    await generateBlogSocialPages(baseHtml)
+  }
+
+  // Pre-render project work case studies
   try {
     const { data: projects } = await supabase.from('projects').select('*')
     if (projects && projects.length > 0) {

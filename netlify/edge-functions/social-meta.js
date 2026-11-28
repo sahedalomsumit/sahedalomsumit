@@ -1,4 +1,10 @@
+import { BLOG_ENABLED } from '../../src/config/blog.js'
+
 export default async function handler(request, context) {
+  if (!BLOG_ENABLED) {
+    return context.next()
+  }
+
   const url = new URL(request.url)
   const pathname = url.pathname
 

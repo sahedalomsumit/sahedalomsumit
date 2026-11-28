@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { BLOG_ENABLED } from '../src/config/blog.js'
 
 // Configuration
 const SITE_URL = 'https://sahedalomsumit.com'
@@ -17,7 +18,7 @@ const STATIC_ROUTES = [
   '/work',
   '/process',
   '/faq',
-  '/blog',
+  ...(BLOG_ENABLED ? ['/blog'] : []),
   '/services',
   '/services/ui-ux-design',
   '/services/full-stack-development',
@@ -28,29 +29,7 @@ const STATIC_ROUTES = [
   '/estimate'
 ]
 
-async function generateSitemap() {
-  console.log('--- INITIALIZING SITEMAP GENERATION ---')
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-
-  // 1. Fetch Dynamic Slugs from Supabase
-  console.log('Fetching project slugs...')
-  const { data: projects, error: projectsError } = await supabase
-    .from('projects')
-    .select('slug, created_at')
-  
-  if (projectsError) {
-    console.error('Error fetching projects:', projectsError)
-    process.exit(1)
-  }
-
-  const projectRoutes = projects.map(p => ({
-    url: `/work/${p.slug}`,
-    lastmod: p.created_at ? new Date(p.created_at).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
-  }))
-
-  console.log(`Discovered ${projectRoutes.length} project pages.`)
-
-  // 1b. Fetch Dynamic Blog Slugs from Sanity CMS
+async function fetchBlogRoutes() {
   console.log('Fetching blog post slugs from Sanity CMS...')
   let blogRoutes = []
   try {
@@ -67,6 +46,31 @@ async function generateSitemap() {
   }
 
   console.log(`Discovered ${blogRoutes.length} blog post pages.`)
+  return blogRoutes
+}
+
+async function generateSitemap() {
+  console.log('--- INITIALIZING SITEMAP GENERATION ---')
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+  // 1. Fetch Dynamic Slugs from Supabase
+  console.log('Fetching project slugs...')
+  const { data: projects, error: projectsError } = await supabase
+    .from('projects')
+    .select('slug, created_at')
+
+  if (projectsError) {
+    console.error('Error fetching projects:', projectsError)
+    process.exit(1)
+  }
+
+  const projectRoutes = projects.map(p => ({
+    url: `/work/${p.slug}`,
+    lastmod: p.created_at ? new Date(p.created_at).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
+  }))
+
+  console.log(`Discovered ${projectRoutes.length} project pages.`)
+  const blogRoutes = BLOG_ENABLED ? await fetchBlogRoutes() : []
 
   // 2. Build XML string
   const today = new Date().toISOString().split('T')[0]
