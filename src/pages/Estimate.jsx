@@ -542,7 +542,7 @@ export default function Estimate() {
                     Project Estimate
                   </h1>
                   <div className="text-xs tracking-[0.22em] text-emerald-500 font-semibold font-mono">
-                    Product Designer & AI-Enhanced Web Developer
+                    Web Designer & Developer
                   </div>
                 </div>
                 <div className="text-right text-[10.5px] text-gray-400 leading-loose font-normal mt-4">

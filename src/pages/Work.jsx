@@ -15,7 +15,7 @@ export default function Work() {
 
   useSEO({
     title: 'Selected Work & Case Studies',
-    description: `Explore the selected portfolio of Sahed Alom Sumit, featuring high-performance websites across Webflow, WordPress, React, and custom full-stack solutions.`,
+    description: `Explore selected work by Sahed Alom Sumit — digital products and case studies across Webflow, WordPress, Framer, Kajabi, React, Next.js, and mobile apps.`,
     canonical: '/work',
   })
 

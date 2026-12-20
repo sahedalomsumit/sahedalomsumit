@@ -59,9 +59,9 @@ export function calculateReadingTime(body) {
 
 export const STATIC_AUTHOR = {
   name: 'Sahed Alom Sumit',
-  role: 'Product Designer & AI-Enhanced Web Developer',
+  role: 'Web Designer & Developer',
   avatar: '/img/profile.jpg',
-  description: 'With 5+ years of experience, I’ve worked with founders, brands, and agencies worldwide, turning rough ideas into 150+ digital projects that are fast, user-friendly, visually polished, and built to support real business goals.',
+  description: 'You bring the idea. I turn it into a digital product that works. With 5+ years of experience, I’ve worked with founders, brands, and agencies worldwide, turning rough ideas into 150+ digital projects that are fast, user-friendly, visually polished, and built to support real business goals.',
 }
 
 /**

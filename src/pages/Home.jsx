@@ -202,7 +202,7 @@ const certificates = [
 const experiences = [
   {
     id: 1,
-    title: "Product Designer & AI-Enhanced Web Developer",
+    title: "Web Designer & Developer",
     period: "Mar 2021 – Present · Upwork (Freelance · Remote)",
     badge: "Top Rated Plus (99% JSS)",
     bullets: [
@@ -213,7 +213,7 @@ const experiences = [
   },
   {
     id: 2,
-    title: "Product Designer & AI-Enhanced Web Developer",
+    title: "Web Designer & Developer",
     period: "May 2020 – Present · Fiverr (Freelance · Remote)",
     badge: "Level 2 Seller (5.0★)",
     bullets: [
@@ -235,7 +235,7 @@ const experiences = [
   },
   {
     id: 4,
-    title: "Low-Code Web Designer & Developer",
+    title: "WordPress & Webflow Developer",
     period: "Feb 2022 – Jan 2024 · Artic Maze (Full-time · Remote)",
     badge: "Full-Cycle Delivery",
     bullets: [
@@ -246,7 +246,7 @@ const experiences = [
   },
   {
     id: 5,
-    title: "No-code Web Designer & Developer",
+    title: "Webflow Developer",
     period: "Mar 2023 – Nov 2023 · Sixforces (Freelance · Quebec, Canada)",
     badge: "40+ Webflow Builds",
     bullets: [
@@ -290,12 +290,72 @@ const techStackRibbon = [
   { name: "Figma", category: "UI/UX" },
   { name: "Tailwind CSS", category: "Styling" },
   { name: "Supabase", category: "Backend" },
+  { name: "Firebase", category: "Backend" },
   { name: "GSAP Motion", category: "Animation" },
   { name: "WordPress", category: "CMS" },
+  { name: "Framer", category: "Design" },
+  { name: "Kotlin", category: "Mobile" },
+  { name: "Flutter", category: "Mobile" },
+  { name: "OpenAI Codex", category: "AI Workflows" },
+  { name: "Claude", category: "AI Workflows" },
+  { name: "OpenCode", category: "AI Workflows" },
   { name: "TypeScript", category: "Language" },
-  { name: "Node.js", category: "Backend" },
-  { name: "Shopify", category: "E-Commerce" },
-  { name: "Claude & AI", category: "Workflows" },
+];
+
+// What I Do — core capabilities
+const whatIDo = [
+  {
+    icon: "🎨",
+    title: "UI/UX Design",
+    description:
+      "Creating user-friendly interfaces, wireframes, prototypes, and visual designs using Figma.",
+    tech: ["Figma", "Wireframes", "Prototypes", "Visual Design"],
+  },
+  {
+    icon: "🖥️",
+    title: "Web Design & Development",
+    description:
+      "Designing and building responsive websites using Webflow, WordPress, Framer, and Kajabi.",
+    tech: ["Webflow", "WordPress", "Framer", "Kajabi"],
+  },
+  {
+    icon: "⚡",
+    title: "Frontend Development",
+    description:
+      "Developing interactive web interfaces using HTML, CSS, JavaScript, React, and Next.js.",
+    tech: ["HTML", "CSS", "JavaScript", "React", "Next.js"],
+  },
+  {
+    icon: "🗄️",
+    title: "Backend & Integrations",
+    description:
+      "Working with Supabase, Firebase, databases, APIs, and third-party integrations to build dynamic web applications.",
+    tech: ["Supabase", "Firebase", "Databases", "APIs"],
+  },
+  {
+    icon: "📱",
+    title: "Mobile App Development",
+    description:
+      "Developing Android applications using native Kotlin and cross-platform mobile apps using Flutter.",
+    tech: ["Kotlin", "Flutter", "Android", "Play Store"],
+  },
+  {
+    icon: "🤖",
+    title: "AI-Assisted Development",
+    description:
+      "Using OpenAI Codex, Claude, and OpenCode to assist with designing, coding, debugging, and problem-solving.",
+    tech: ["OpenAI Codex", "Claude", "OpenCode", "AI Workflows"],
+  },
+];
+
+// Journey highlights
+const journey = [
+  "5+ years of hands-on experience.",
+  "150+ projects delivered.",
+  "Worked with clients and teams worldwide.",
+  "Upwork Top Rated Plus.",
+  "Fiverr Level 2 Seller.",
+  "5+ of my own apps on the Play Store.",
 ];
 
 export default function Home() {
@@ -319,9 +379,9 @@ export default function Home() {
   }, [activeReview]);
 
   useSEO({
-    title: "Sahed Alom Sumit | Product Designer & AI-Enhanced Web Developer",
+    title: "Sahed Alom Sumit | Web Designer & Developer",
     description:
-      "Sahed Alom Sumit is a Product Designer & AI-Enhanced Web Developer based in Helsinki, Finland. Crafting digital products that feel effortless, load at lightspeed, and convert.",
+      "Sahed Alom Sumit is a Web Designer & Developer based in Helsinki, Finland. You bring the idea. I turn it into a digital product that works. 150+ digital projects delivered for founders, brands, and agencies worldwide.",
     canonical: "/",
   });
 
@@ -357,8 +417,8 @@ export default function Home() {
 
     // Dynamic typewriter subtitle
     const words = [
-      "Product Designer",
-      "AI-Enhanced Web Developer",
+      "Web Designer",
+      "Web Developer",
       "Design. Code. Deploy",
     ];
     let wordIdx = 0;
@@ -491,23 +551,23 @@ export default function Home() {
             {[
               {
                 number: "150+",
-                label: "Websites Delivered",
-                sub: "Global Clients",
+                label: "Digital Projects",
+                sub: "Delivered Worldwide",
+              },
+              {
+                number: "5+ Yrs",
+                label: "Hands-on Experience",
+                sub: "Design & Development",
               },
               {
                 number: "99%",
                 label: "Job Success Score",
-                sub: "Top Rated Plus",
+                sub: "Upwork Top Rated Plus",
               },
               {
-                number: "5+ Yrs",
-                label: "Crafting Experience",
-                sub: "Product Design & Dev",
-              },
-              {
-                number: "€20k",
-                label: "Freelance Revenue",
-                sub: "Last 2 Years",
+                number: "5+ Apps",
+                label: "Published on Play Store",
+                sub: "Own Products",
               },
             ].map((stat, i) => (
               <div key={i} className="home-hero-metric">
@@ -582,9 +642,9 @@ export default function Home() {
                   style={{ color: "var(--text-muted)" }}
                 >
                   Experience the journey behind every pixel. This story captures
-                  my evolution from a curious engineer into a world-class
-                  product designer and AI-enhanced web developer who obsesses
-                  over aesthetic perfection and business impact.
+                  my evolution from a curious engineer into a web designer and
+                  developer who obsesses over aesthetic perfection, clean code,
+                  and real business impact.
                 </p>
 
                 <div className="flex items-center gap-4 pt-2">
@@ -669,20 +729,32 @@ export default function Home() {
                   <p>
                     With 5+ years of experience, I’ve worked with founders,
                     brands, and agencies worldwide, turning rough ideas into
-                    150+ digital products that are fast, user-friendly, visually
+                    150+ digital projects that are fast, user-friendly, visually
                     polished, and built to support real business goals.{" "}
                   </p>
                   <p>
-                    From UI/UX design in Figma to Webflow, WordPress, Kajabi,
-                    React, and Supabase, I combine design, development, and AI
-                    tools like Cursor, Codex, and Antigravity to build
-                    efficiently.
+                    I combine design, development, and problem-solving to take
+                    projects from the first idea to the final product — from
+                    UI/UX in Figma to Webflow, WordPress, Framer, Kajabi, React,
+                    Next.js, Supabase, and mobile apps.
                   </p>
-                  <p>
-                    With a background in Business IT, I focus on more than
-                    design and code—I build solutions that solve real problems
-                    and support business goals.
-                  </p>
+
+                  <div
+                    className="p-4 sm:p-5 rounded-2xl border"
+                    style={{
+                      backgroundColor: "var(--card-bg)",
+                      borderColor: "var(--border)",
+                    }}
+                  >
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold mb-1.5">
+                      My approach
+                    </p>
+                    <p className="text-sm sm:text-base leading-relaxed font-light">
+                      With a background in Business IT, I focus on more than
+                      design and code — I build solutions that solve real
+                      problems and support business goals.
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -713,10 +785,10 @@ export default function Home() {
                     className="text-sm font-bold"
                     style={{ color: "var(--text-main)" }}
                   >
-                    Webflow & React
+                    Design & Development
                   </p>
                   <p className="text-xs" style={{ color: "var(--text-dim)" }}>
-                    Digital Services & UI
+                    UI/UX, Web & Apps
                   </p>
                 </div>
                 <div>
@@ -875,7 +947,173 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 5. Interactive Skills & Capabilities Matrix ── */}
+      {/* ── 5. What I Do ── */}
+      <section id="what-i-do" className="py-20 px-4 max-w-7xl mx-auto">
+        <RevealOnScroll>
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+            <div>
+              <span className="pill-badge text-violet-400 border-violet-500/20 bg-violet-500/10 mb-3">
+                What I Do
+              </span>
+              <h2
+                className="text-3xl sm:text-5xl font-heading font-extrabold tracking-tight uppercase"
+                style={{ color: "var(--text-main)" }}
+              >
+                Design, Build & Ship
+              </h2>
+            </div>
+            <p className="text-sm font-mono text-emerald-400">
+              FROM FIRST IDEA TO FINAL PRODUCT
+            </p>
+          </div>
+        </RevealOnScroll>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {whatIDo.map((item, i) => (
+            <RevealOnScroll key={item.title} delay={i * 0.06}>
+              <div className="bento-card p-6 sm:p-8 h-full flex flex-col">
+                <div className="flex items-center justify-between mb-5">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-violet-400 font-semibold">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className="w-9 h-9 rounded-xl border flex items-center justify-center text-base"
+                    style={{
+                      backgroundColor: "var(--card-bg)",
+                      borderColor: "var(--border)",
+                    }}
+                    aria-hidden="true"
+                  >
+                    {item.icon}
+                  </span>
+                </div>
+
+                <h3
+                  className="text-lg font-bold mb-2"
+                  style={{ color: "var(--text-main)" }}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  className="text-sm leading-relaxed font-light mb-5"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  {item.description}
+                </p>
+
+                <div className="mt-auto flex flex-wrap gap-1.5">
+                  {item.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded text-[10px] bg-white/5 border border-white/10"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </RevealOnScroll>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 6. Journey & Approach ── */}
+      <section className="py-20 px-4 max-w-7xl mx-auto">
+        <RevealOnScroll>
+          <div className="bento-card p-8 md:p-12 relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 blur-[100px] pointer-events-none rounded-full" />
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-violet-500/10 blur-[100px] pointer-events-none rounded-full" />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+              <div className="lg:col-span-5 space-y-4">
+                <span className="pill-badge text-emerald-400 border-emerald-500/20 bg-emerald-500/10">
+                  A Little About My Journey
+                </span>
+
+                <h2
+                  className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold leading-snug"
+                  style={{ color: "var(--text-main)" }}
+                >
+                  5+ years. 150+ projects.{" "}
+                  <span className="bg-gradient-to-r from-emerald-400 to-violet-400 bg-clip-text text-transparent">
+                    Built worldwide.
+                  </span>
+                </h2>
+
+                <p
+                  className="text-sm sm:text-base leading-relaxed font-light"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  I’m always open to connecting with founders, businesses,
+                  creative agencies, and professionals looking for someone who
+                  can bridge the gap between design and development.
+                </p>
+                <p
+                  className="text-sm sm:text-base leading-relaxed font-light"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  Have an idea, project, or opportunity in mind? Let’s connect
+                  and build something meaningful.
+                </p>
+
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Link
+                    to="/#contact"
+                    className="project-blueprint-button px-6 py-3 font-semibold text-xs tracking-wider uppercase inline-flex items-center gap-2 transition-all"
+                  >
+                    <span>Let’s Connect</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link
+                    to="/work"
+                    className="px-6 py-3 text-xs font-semibold tracking-wider uppercase border inline-flex items-center gap-2 hover:border-violet-500 transition-all"
+                    style={{
+                      backgroundColor: "var(--card-bg)",
+                      borderColor: "var(--border)",
+                      color: "var(--text-main)",
+                    }}
+                  >
+                    <span>Explore My Work</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {journey.map((item, i) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 p-4 rounded-xl border"
+                    style={{
+                      backgroundColor: "var(--card-bg)",
+                      borderColor: "var(--border)",
+                    }}
+                  >
+                    <span
+                      className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 text-[9px] font-mono font-bold"
+                      style={{
+                        backgroundColor: "var(--accent-glow)",
+                        color: "var(--accent)",
+                      }}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span
+                      className="text-sm font-medium leading-snug"
+                      style={{ color: "var(--text-main)" }}
+                    >
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </RevealOnScroll>
+      </section>
+
+      {/* ── 7. Interactive Skills & Capabilities Matrix ── */}
       <section id="skills" className="py-20 px-4 max-w-7xl mx-auto">
         <RevealOnScroll>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
@@ -901,15 +1139,15 @@ export default function Home() {
           {[
             { label: "UI/UX & Product Design", id: 0, count: "13", icon: "🎨" },
             {
-              label: "Frontend & Architecture",
+              label: "Frontend & Full-Stack",
               id: 1,
-              count: "16",
+              count: "19",
               icon: "⚡",
             },
             {
               label: "AI & Workflow Automation",
               id: 2,
-              count: "13",
+              count: "15",
               icon: "🤖",
             },
           ].map((tab) => (
@@ -981,7 +1219,7 @@ export default function Home() {
                   {activeSkillTab === 1 &&
                     "Clean, maintainable, lightning-fast code built with modern frameworks and headless architectures. Zero bloat, optimal SEO, and smooth GSAP micro-interactions."}
                   {activeSkillTab === 2 &&
-                    "Leveraging cutting-edge AI integrations, Antigravity, and autonomous workflow pipelines to ship production-ready applications in record time."}
+                    "Using OpenAI Codex, Claude, OpenCode, and autonomous workflow pipelines to ship production-ready applications in record time."}
                 </p>
               </div>
 
@@ -1039,12 +1277,15 @@ export default function Home() {
                       "JavaScript (ES6+)",
                       "Tailwind CSS",
                       "Supabase & PostgreSQL",
+                      "Firebase",
                       "Node.js",
                       "GSAP & ScrollTrigger",
                       "HTML5 & Modern CSS",
                       "RESTful APIs",
                       "Technical SEO",
                       "Shopify Theme Dev",
+                      "Kotlin",
+                      "Flutter",
                       "Vercel Deployment",
                       "Git & GitHub",
                       "Performance Tuning",
@@ -1071,7 +1312,9 @@ export default function Home() {
                       </span>
                     ))}
                     {[
+                      "OpenAI Codex",
                       "Claude Code",
+                      "OpenCode",
                       "Google Antigravity SDK",
                       "Make.com & Zapier",
                       "n8n Pipelines",
@@ -1094,7 +1337,7 @@ export default function Home() {
         </RevealOnScroll>
       </section>
 
-      {/* ── 6. Experience & Education Section ── */}
+      {/* ── 8. Experience & Education Section ── */}
       <section className="py-20 px-4 max-w-7xl mx-auto">
         {/* University Degree */}
         <RevealOnScroll className="mb-8" direction="left">
@@ -1280,7 +1523,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 7. Featured Work Showcase ── */}
+      {/* ── 9. Featured Work Showcase ── */}
       <section id="work" className="py-20 px-4 max-w-7xl mx-auto">
         <RevealOnScroll>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
@@ -1339,7 +1582,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 8. Client Testimonials & Social Proof ── */}
+      {/* ── 10. Client Testimonials & Social Proof ── */}
       <section
         className="py-32 border-y"
         style={{
@@ -1466,7 +1709,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 9. Interactive Contact Section ── */}
+      {/* ── 11. Interactive Contact Section ── */}
       <RevealOnScroll>
         <ContactSection />
       </RevealOnScroll>

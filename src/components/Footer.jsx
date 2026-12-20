@@ -33,7 +33,7 @@ export default function Footer() {
             />
           </Link>
           <p className="mt-4 text-xs leading-relaxed max-w-[200px]" style={{ color: 'var(--text-muted)' }}>
-            Product Designer & AI-Enhanced Web Developer. Based in Helsinki, Finland.
+            Web Designer & Developer. Based in Helsinki, Finland — building digital products that work.
           </p>
           <div className="mt-5 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />

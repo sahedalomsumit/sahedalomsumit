@@ -68,7 +68,7 @@ export default function Faq() {
 
   useSEO({
     title: 'Frequently Asked Questions & Answers',
-    description: `Answers to common questions about working with Sahed Alom Sumit on Webflow, WordPress, React web apps, UI/UX design, and project timelines.`,
+    description: `Answers to common questions about working with Sahed Alom Sumit on UI/UX design, Webflow, WordPress, React, mobile apps, AI-assisted workflows, and project timelines.`,
     canonical: '/faq',
   })
 

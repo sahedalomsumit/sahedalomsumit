@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 
 const BASE_TITLE = 'Sahed Alom Sumit'
-const DEFAULT_IMAGE = 'https://sahedalomsumit.com/img/og-image.webp'
+const DEFAULT_IMAGE = 'https://sahedalomsumit.com/img/og-image-sahedalomsumit.jpg'
 const SITE_URL = 'https://sahedalomsumit.com'
-const DEFAULT_DESCRIPTION = "Sahed Alom Sumit is a Product Designer & AI-Enhanced Web Developer based in Helsinki, Finland. I build websites that feel alive — where good design meets clean code, and every scroll tells a story."
+const DEFAULT_DESCRIPTION = "Sahed Alom Sumit is a Web Designer & Developer based in Helsinki, Finland. You bring the idea. I turn it into a digital product that works. 150+ digital projects delivered for founders, brands, and agencies worldwide."
 
 export function formatDocumentTitle(title) {
   if (!title || !title.trim()) {
-    return `${BASE_TITLE} | Product Designer & AI-Enhanced Web Developer`
+    return `${BASE_TITLE} | Web Designer & Developer`
   }
 
   let clean = title.trim()
@@ -19,7 +19,7 @@ export function formatDocumentTitle(title) {
   }
 
   if (!clean) {
-    return `${BASE_TITLE} | Product Designer & AI-Enhanced Web Developer`
+    return `${BASE_TITLE} | Web Designer & Developer`
   }
 
   // If the title already starts with "Sahed Alom Sumit" (e.g. Home page title), do not append duplicate to the end
@@ -101,8 +101,8 @@ export function useSEO({
     setMeta('meta[property="og:image"]', 'content', activeImage)
     setMeta('meta[property="og:image:secure_url"]', 'content', activeImage)
     setMeta('meta[property="og:image:alt"]', 'content', title || BASE_TITLE)
-    setMeta('meta[property="og:image:width"]', 'content', '1200')
-    setMeta('meta[property="og:image:height"]', 'content', '630')
+    setMeta('meta[property="og:image:width"]', 'content', '1733')
+    setMeta('meta[property="og:image:height"]', 'content', '907')
     setMeta('meta[property="og:image:type"]', 'content', 'image/jpeg')
 
     // 5. Twitter Card Tags

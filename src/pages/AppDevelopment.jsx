@@ -14,7 +14,7 @@ export default function AppDevelopment() {
 
   useSEO({
     title: 'App Development & Tools',
-    description: `High-performance Android applications built with Flutter and custom Google Chrome extensions engineered to streamline workflows and elevate digital capabilities.`,
+    description: `High-performance Android applications built with native Kotlin and cross-platform Flutter, plus custom Google Chrome extensions engineered to streamline workflows and elevate digital capabilities.`,
     canonical: '/services/app-development',
   })
 
@@ -27,7 +27,7 @@ export default function AppDevelopment() {
     loadProjects()
   }, [])
 
-  const tags = ["App Development", "Flutter", "Mobile", "Extension", "Chrome Extension"]
+  const tags = ["App Development", "Flutter", "Kotlin", "Mobile", "Extension", "Chrome Extension"]
 
   const filteredProjects = useMemo(() => {
     return projects.filter(p => p.tags && p.tags.some(tag => tags.includes(tag)))
@@ -39,9 +39,9 @@ export default function AppDevelopment() {
     android: {
       title: 'Android App Development',
       label: 'Mobile_Module',
-      desc: 'Transform your ideas into powerful mobile experiences. I specialize in building high-performance, visually stunning Android applications using Flutter and Dart, delivering native responsiveness, smooth animations, and clean scalable architecture.',
-      deliverables: 'Native Android Performance, Custom Flutter UI/UX, API & Backend Integration, Push Notifications, In-App Purchases, Play Store Deployment',
-      stack: 'Flutter, Dart, Provider/Riverpod, BLoC, Firebase, Supabase, Android Studio'
+      desc: 'Transform your ideas into powerful mobile experiences. I build high-performance, visually stunning Android applications using native Kotlin and cross-platform Flutter, delivering native responsiveness, smooth animations, and clean scalable architecture.',
+      deliverables: 'Native Kotlin Performance, Cross-Platform Flutter UI, API & Backend Integration, Push Notifications, In-App Purchases, Play Store Deployment',
+      stack: 'Kotlin, Flutter, Dart, Provider/Riverpod, BLoC, Firebase, Supabase, Android Studio'
     },
     extensions: {
       title: 'Chrome Web Extensions',
@@ -69,7 +69,7 @@ export default function AppDevelopment() {
               App Development <br />& Tools
             </h1>
             <p className="text-gray-400 text-lg md:text-xl max-w-3xl font-light leading-relaxed border-l-2 border-emerald-500/30 pl-6">
-              High-performance Android applications built with Flutter and custom Google Chrome browser extensions engineered to automate workflows, accelerate teams, and create seamless digital products.
+              High-performance Android applications built with native Kotlin and cross-platform Flutter, plus custom Google Chrome browser extensions engineered to automate workflows, accelerate teams, and create seamless digital products.
             </p>
           </header>
         </RevealOnScroll>

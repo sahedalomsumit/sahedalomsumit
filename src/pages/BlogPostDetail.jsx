@@ -341,7 +341,7 @@ export default function BlogPostDetail() {
                     </span>
                   </div>
                   <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                    {post.authorRole || 'Product Designer & AI-Enhanced Web Developer'}
+                    {post.authorRole || 'Web Designer & Developer'}
                   </span>
                 </div>
               </div>
@@ -480,7 +480,7 @@ export default function BlogPostDetail() {
                     alt={post.title}
                     className="w-full h-full object-cover"
                     onError={(e) => {
-                      e.currentTarget.src = '/img/og-image.webp'
+                      e.currentTarget.src = '/img/og-image-sahedalomsumit.jpg'
                     }}
                   />
                   <div className="absolute top-2.5 left-2.5">
@@ -677,10 +677,10 @@ export default function BlogPostDetail() {
                   {post.authorName || 'Sahed Alom Sumit'}
                 </h3>
                 <p className="text-xs font-mono text-violet-400 mb-3">
-                  {post.authorRole || 'Product Designer & AI-Enhanced Web Developer'} • Helsinki, Finland
+                  {post.authorRole || 'Web Designer & Developer'} • Helsinki, Finland
                 </p>
                 <p className="text-xs font-light leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                  {post.authorDescription || 'With 5+ years of experience, I’ve worked with founders, brands, and agencies worldwide, turning rough ideas into 150+ digital projects that are fast, user-friendly, visually polished, and built to support real business goals.'}
+                  {post.authorDescription || 'You bring the idea. I turn it into a digital product that works. With 5+ years of experience, I’ve worked with founders, brands, and agencies worldwide, turning rough ideas into 150+ digital projects that are fast, user-friendly, visually polished, and built to support real business goals.'}
                 </p>
               </div>
             </div>

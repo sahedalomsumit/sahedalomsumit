@@ -120,6 +120,58 @@ const icons = {
       <path d="M2 17l10 5 10-5" />
       <path d="M2 12l10 5 10-5" />
     </svg>
+  ),
+  html: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M16 18l6-6-6-6" />
+      <path d="M8 6l-6 6 6 6" />
+    </svg>
+  ),
+  api: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 2v6M15 2v6" />
+      <path d="M7 8h10v3a5 5 0 0 1-10 0V8z" />
+      <path d="M12 16v6" />
+    </svg>
+  ),
+  firebase: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 22c4.4 0 8-2.5 8-5.5S16.4 11 12 11s-8 2.5-8 5.5S7.6 22 12 22z" />
+      <path d="M12 11c2.2-3.3 3.6-6.3 4.5-9-2.4 1.1-4.5 3.5-5.8 6.2" />
+    </svg>
+  ),
+  kotlin: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 4h16L12 12l8 8H4V4z" />
+    </svg>
+  ),
+  android: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="5" y="7" width="14" height="14" rx="2" />
+      <path d="M8 7V4M16 7V4M9 12h.01M15 12h.01" />
+    </svg>
+  ),
+  playstore: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 3l14 9-14 9V3z" />
+    </svg>
+  ),
+  openai: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+      <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
+    </svg>
+  ),
+  claude: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+    </svg>
+  ),
+  opencode: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 5h16v14H4z" />
+      <path d="M8 9l3 3-3 3M14 15h3" />
+    </svg>
   )
 };
 
@@ -151,7 +203,25 @@ const TechIcon = ({ name, className = "w-4 h-4" }) => {
     'frontenddevelopment': 'react',
     'backenddevelopment': 'node',
     'aiautomation': 'zapier',
-    'seooptimization': 'nextjs'
+    'seooptimization': 'nextjs',
+    'html': 'html',
+    'htmlcss': 'html',
+    'html5': 'html',
+    'css': 'html',
+    'api': 'api',
+    'restapi': 'api',
+    'restapis': 'api',
+    'databases': 'postgresql',
+    'firebase': 'firebase',
+    'kotlin': 'kotlin',
+    'android': 'android',
+    'playstore': 'playstore',
+    'openai': 'openai',
+    'openaicodex': 'openai',
+    'codex': 'openai',
+    'claude': 'claude',
+    'opencode': 'opencode',
+    'aiworkflows': 'zapier'
   };
 
   const iconKey = mapping[normalizedName] || normalizedName;

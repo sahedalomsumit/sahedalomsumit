@@ -174,7 +174,7 @@ export default function Header() {
                                 Available for Upcoming Projects
                             </span>
                             <span className="text-gray-500">•</span>
-                            <span>Product Designer & AI-Enhanced Web Developer</span>
+                            <span>Web Designer & Developer</span>
                         </div>
 
                         <div className="flex items-center gap-5">
@@ -198,7 +198,7 @@ export default function Header() {
                             </a>
                             <span className="text-gray-600">|</span>
                             <a
-                                href="/img/web-designer-and-developer-sahed-alom-sumit.pdf"
+                                href="/img/web_designer_developer-sahedalomsumit.pdf"
                                 className="hover:text-violet-400 transition-colors font-medium flex items-center gap-1"
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -230,7 +230,7 @@ export default function Header() {
                                 Sahed Alom Sumit
                             </span>
                             <span className="text-[8px] sm:text-[9px] leading-tight uppercase tracking-wide sm:tracking-wider font-mono text-emerald-400">
-                                Product Designer & AI-Enhanced Dev
+                                Web Designer & Developer
                             </span>
                         </div>
                     </Link>

@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://sahedalomsumit.com">
-    <img src="./public/img/profile-banner.svg" alt="Sahed Alom Sumit — product design and web engineering, from idea to launch" width="100%" />
+    <img src="./public/img/profile-banner.svg" alt="Sahed Alom Sumit — web design and development, from idea to launch" width="100%" />
   </a>
 </p>
 
@@ -14,9 +14,9 @@
 
 ### You bring the idea. I turn it into a digital product that works.
 
-I’m Sahed, a Helsinki-based product designer and AI-enhanced web developer. I bring product thinking, visual craft, and code together to make digital experiences clear, useful, and a little more delightful.
+I’m Sahed, a Helsinki-based web designer and developer. I bring design, development, and problem-solving together to turn rough ideas into digital products that are fast, user-friendly, visually polished, and built to support real business goals.
 
-**150+ digital products** · **5+ years** designing and building · **Helsinki, Finland**
+**150+ digital projects** · **5+ years** designing and building · **Helsinki, Finland**
 
 ### One idea. Three connected disciplines.
 
@@ -47,7 +47,7 @@ I’m Sahed, a Helsinki-based product designer and AI-enhanced web developer. I 
 
 ### Tools I reach for
 
-Figma · React · Supabase · Webflow · Framer · WordPress · Kajabi · Sanity · AI-assisted workflows
+Figma · React · Next.js · Supabase · Firebase · Webflow · Framer · WordPress · Kajabi · Kotlin · Flutter · OpenAI Codex · Claude · OpenCode
 
 <p align="center"><sub>Good work starts with a good conversation. I’m open to select projects worldwide.</sub></p>
 <p align="center"><sub>Built with ❤️ by <b><a href="https://sahedalomsumit.com">Sahed</a></b></sub></p>

@@ -88,7 +88,7 @@ export default async function handler(request, context) {
       const fullTitle = `${postTitle} | Sahed Alom Sumit`
       const desc = post.excerpt || 'Read architectural insights, AI workflows, and front-end engineering notes by Sahed Alom Sumit.'
       
-      let coverImage = post.coverImage || `${siteUrl}/img/og-image.webp`
+      let coverImage = post.coverImage || `${siteUrl}/img/og-image-sahedalomsumit.jpg`
       if (typeof coverImage === 'string') {
         coverImage = coverImage.trim()
         if (coverImage.startsWith('/')) {

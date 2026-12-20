@@ -37,7 +37,7 @@ function escapeHtml(str) {
 
 function toAbsoluteUrl(url) {
   if (!url || typeof url !== 'string' || !url.trim()) {
-    return `${SITE_URL}/img/og-image.webp`
+    return `${SITE_URL}/img/og-image-sahedalomsumit.jpg`
   }
   let trimmed = url.trim()
   if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {

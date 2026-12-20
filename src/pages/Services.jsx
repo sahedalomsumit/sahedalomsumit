@@ -7,53 +7,10 @@ import TechIcon from '../components/TechIcon'
 const categories = [
   {
     num: '01',
-    slug: 'full-stack-development',
-    label: 'Architecture & Engineering',
-    title: 'Full-Stack Web Development',
-    tagline: 'Custom web applications, complex state workflows, and modern cloud integrations.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5">
-        <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
-      </svg>
-    ),
-    badge: 'High Performance',
-    badgeColor: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10',
-    accentColor: 'text-emerald-400',
-    subServices: [
-      { name: 'Frontend Development', tech: 'react' },
-      { name: 'Backend Development', tech: 'node' },
-      { name: 'AI Automation', tech: 'zapier' },
-      { name: 'SEO & Optimization', tech: 'nextjs' }
-    ]
-  },
-  {
-    num: '02',
-    slug: 'low-no-code-development',
-    label: 'Rapid Market Velocity',
-    title: 'Webflow & CMS Development',
-    tagline: 'Building ultra-responsive, easily maintainable platforms without unnecessary friction.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5">
-        <circle cx="12" cy="12" r="10" /><path d="M12 8v8M8 12h8" />
-      </svg>
-    ),
-    badge: 'Certified Webflow',
-    badgeColor: 'text-violet-400 border-violet-500/20 bg-violet-500/10',
-    accentColor: 'text-violet-400',
-    subServices: [
-      { name: 'WordPress', tech: 'wordpress' },
-      { name: 'Webflow', tech: 'webflow' },
-      { name: 'Framer', tech: 'framer' },
-      { name: 'Kajabi', tech: 'kajabi' },
-      { name: 'Shopify', tech: 'shopify' }
-    ]
-  },
-  {
-    num: '03',
     slug: 'ui-ux-design',
     label: 'Human-Centered Experience',
-    title: 'UI/UX Design Systems',
-    tagline: 'Every great digital product starts with deep user insight and crystal-clear visual hierarchy.',
+    title: 'UI/UX Design',
+    tagline: 'Creating user-friendly interfaces, wireframes, prototypes, and visual designs using Figma.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5">
         <rect x="3" y="3" width="8" height="8" rx="2" />
@@ -66,42 +23,136 @@ const categories = [
     badgeColor: 'text-violet-400 border-violet-500/20 bg-violet-500/10',
     accentColor: 'text-violet-400',
     subServices: [
-      { name: 'Figma', tech: 'figma' }
+      { name: 'Interface Design', tech: 'figma' },
+      { name: 'Wireframes', tech: 'figma' },
+      { name: 'Prototypes', tech: 'figma' },
+      { name: 'Design Systems', tech: 'figma' }
+    ]
+  },
+  {
+    num: '02',
+    slug: 'low-no-code-development',
+    label: 'Responsive Website Builds',
+    title: 'Web Design & Development',
+    tagline: 'Designing and building responsive websites using Webflow, WordPress, Framer, and Kajabi.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </svg>
+    ),
+    badge: 'Certified Webflow',
+    badgeColor: 'text-violet-400 border-violet-500/20 bg-violet-500/10',
+    accentColor: 'text-violet-400',
+    subServices: [
+      { name: 'WordPress', tech: 'wordpress' },
+      { name: 'Webflow', tech: 'webflow' },
+      { name: 'Framer', tech: 'framer' },
+      { name: 'Kajabi', tech: 'kajabi' }
+    ]
+  },
+  {
+    num: '03',
+    slug: 'full-stack-development',
+    label: 'Interactive Interfaces',
+    title: 'Frontend Development',
+    tagline: 'Developing interactive web interfaces using HTML, CSS, JavaScript, React, and Next.js.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5">
+        <path d="M16 18l6-6-6-6" />
+        <path d="M8 6l-6 6 6 6" />
+      </svg>
+    ),
+    badge: 'High Performance',
+    badgeColor: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10',
+    accentColor: 'text-emerald-400',
+    subServices: [
+      { name: 'HTML & CSS', tech: 'html' },
+      { name: 'JavaScript', tech: 'javascript' },
+      { name: 'React', tech: 'react' },
+      { name: 'Next.js', tech: 'nextjs' }
     ]
   },
   {
     num: '04',
+    slug: 'full-stack-development',
+    label: 'Data, APIs & Integrations',
+    title: 'Backend & Integrations',
+    tagline: 'Working with Supabase, Firebase, databases, APIs, and third-party integrations to build dynamic web applications.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5">
+        <ellipse cx="12" cy="5" rx="9" ry="3" />
+        <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+        <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" />
+      </svg>
+    ),
+    badge: 'Secure & Scalable',
+    badgeColor: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10',
+    accentColor: 'text-emerald-400',
+    subServices: [
+      { name: 'Supabase', tech: 'supabase' },
+      { name: 'Firebase', tech: 'firebase' },
+      { name: 'Databases', tech: 'postgresql' },
+      { name: 'REST APIs', tech: 'api' }
+    ]
+  },
+  {
+    num: '05',
     slug: 'app-development',
-    label: 'Mobile & Tools',
-    title: 'App Development & Tools',
-    tagline: 'Mobile applications built with Flutter and custom Google Chrome extensions.',
+    label: 'Android & Cross-Platform',
+    title: 'Mobile App Development',
+    tagline: 'Developing Android applications using native Kotlin and cross-platform mobile apps using Flutter.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5">
         <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
         <line x1="12" y1="18" x2="12.01" y2="18" />
       </svg>
     ),
-    badge: 'Flutter & Chrome V3',
+    badge: 'Kotlin & Flutter',
     badgeColor: 'text-emerald-400 border-emerald-500/20 bg-emerald-500/10',
     accentColor: 'text-emerald-400',
     subServices: [
-      { name: 'Android App Development', tech: 'flutter' },
-      { name: 'Chrome Web Extensions', tech: 'chrome' }
+      { name: 'Kotlin', tech: 'kotlin' },
+      { name: 'Flutter', tech: 'flutter' },
+      { name: 'Android', tech: 'android' },
+      { name: 'Play Store', tech: 'playstore' }
+    ]
+  },
+  {
+    num: '06',
+    slug: 'full-stack-development',
+    label: 'Faster, Smarter Delivery',
+    title: 'AI-Assisted Development',
+    tagline: 'Using OpenAI Codex, Claude, and OpenCode to assist with designing, coding, debugging, and problem-solving.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="1.5">
+        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+        <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
+      </svg>
+    ),
+    badge: 'AI Workflows',
+    badgeColor: 'text-violet-400 border-violet-500/20 bg-violet-500/10',
+    accentColor: 'text-violet-400',
+    subServices: [
+      { name: 'OpenAI Codex', tech: 'openaicodex' },
+      { name: 'Claude', tech: 'claude' },
+      { name: 'OpenCode', tech: 'opencode' },
+      { name: 'AI Workflows', tech: 'aiworkflows' }
     ]
   }
 ]
 
 const stats = [
-  { value: '150+', label: 'Delivered Projects', sub: 'Worldwide' },
-  { value: '10+', label: 'Countries Served', sub: 'Global Reach' },
-  { value: '5.0★', label: 'Average Client Rating', sub: 'Fiverr & Upwork' },
+  { value: '150+', label: 'Projects Delivered', sub: 'Worldwide' },
   { value: '5+ Yrs', label: 'Hands-on Experience', sub: 'Design & Code' },
+  { value: '99%', label: 'Job Success', sub: 'Upwork Top Rated Plus' },
+  { value: 'Level 2', label: 'Fiverr Seller', sub: '5.0★ Rated' },
 ]
 
 export default function Services() {
   useSEO({
-    title: 'Specialized Digital Services',
-    description: `Explore my specialized service offerings: UI/UX Design Systems, Full-Stack Web Development, Webflow & CMS Solutions, App Development, and Custom Tools.`,
+    title: 'Web Design & Development Services',
+    description: `Web design and development services by Sahed Alom Sumit: UI/UX design, responsive websites in Webflow, WordPress, Framer and Kajabi, frontend and backend development, mobile apps, and AI-assisted workflows.`,
     canonical: '/services',
   })
 
@@ -130,7 +181,7 @@ export default function Services() {
             </h1>
 
             <p className="mt-4 text-base sm:text-lg max-w-3xl font-light leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-              From initial Figma wireframes to fully deployed, SEO-optimized web applications — I combine aesthetic mastery with robust technical execution to ensure your brand stands out and converts.
+              You bring the idea. I turn it into a digital product that works. From UI/UX design in Figma to responsive websites, dynamic web applications, and mobile experiences — I combine design, development, and problem-solving to take projects from the first idea to the final product.
             </p>
           </header>
         </RevealOnScroll>
@@ -158,7 +209,7 @@ export default function Services() {
         {/* Service Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {categories.map((c, i) => (
-            <RevealOnScroll key={c.slug} delay={i * 0.08}>
+            <RevealOnScroll key={c.num} delay={i * 0.08}>
               <Link 
                 to={`/services/${c.slug}`}
                 className="bento-card p-6 sm:p-10 flex flex-col justify-between group h-full cursor-pointer transition-all hover:-translate-y-1"

@@ -27,7 +27,7 @@ const FAQ_SOURCE = `
 
 GENERAL & BACKGROUND
 Q: Who are you and what do you do? (Tell me about yourself)
-A: I am Sahed Alom Sumit, a Product Designer & AI-Enhanced Web Developer based in Helsinki, Finland. I build high-performance, accessible, and visually stunning websites.
+A: I am Sahed Alom Sumit, a Web Designer & Developer based in Helsinki, Finland. You bring the idea — I turn it into a digital product that works. I combine design, development, and problem-solving from the first idea to the final product.
 
 Q: Where are you based?
 A: Helsinki, Finland. Clients across 10+ countries — USA, UK, Europe, Canada, Switzerland.
@@ -38,27 +38,27 @@ A: B.B.A. in Business Information Technology from Haaga-Helia University of Appl
 Q: What languages do you speak?
 A: English (Full Professional), Bengali (Native/Bilingual), Hindi/Urdu (Professional Working).
 
-Q: What does "Product Designer & AI-Enhanced Web Developer" mean?
-A: Equal focus on aesthetic (UI/UX) and technical perfection (clean code with AI augmentation). Every site hits 100/100 on Performance, Accessibility, Best Practices, and SEO on Google PageSpeed Insights.
+Q: What does "Web Designer & Developer" mean?
+A: I cover the full journey: UI/UX design, responsive website builds, frontend and backend development, mobile apps, and AI-assisted workflows. One person from the first idea to the final product.
 
 Q: What is your personal motto?
 A: "Modern web design. Clean development. AI automation that actually makes sense."
 
 Q: What makes you different from other web designers?
-A: (1) Design sense + real development skills from Figma to deployed product. (2) Consistent 100/100 PageSpeed scores. (3) AI automation integration.
+A: (1) I combine design sense with real development skills, from Figma to deployed product. (2) I build for business goals, not just visuals. (3) I use AI-assisted workflows to ship faster without sacrificing quality.
 
 SERVICES & EXPERTISE
 Q: What services do you provide?
-A: Web Design (UI/UX), Full-Stack Development (React, Webflow, Framer, WordPress, Kajabi), AI Automation (Make.com, Zapier, n8n, Claude Code, custom APIs), Figma/PSD/XD to live website conversion, eCommerce (WooCommerce, Shopify), SEO & Speed Optimization, Custom Web Apps.
+A: UI/UX Design (Figma), Web Design & Development (Webflow, WordPress, Framer, Kajabi), Frontend Development (HTML, CSS, JavaScript, React, Next.js), Backend & Integrations (Supabase, Firebase, databases, APIs), Mobile App Development (Kotlin, Flutter), and AI-Assisted Development (OpenAI Codex, Claude, OpenCode). Plus SEO, eCommerce, and custom web apps.
 
 Q: What platforms and tech stacks do you specialize in?
-A: Webflow, WordPress, Framer, Kajabi. Custom dev: React, Node.js, Tailwind CSS, HTML, CSS, JavaScript, Supabase, SQL, GSAP, Spline 3D and more. Design: Figma. AI: Claude Code, Antigravity (Google DeepMind), ChatGPT Pro.
+A: Webflow, WordPress, Framer, Kajabi. Custom dev: React, Next.js, Node.js, Tailwind CSS, HTML, CSS, JavaScript, Supabase, Firebase, SQL, GSAP, Spline 3D. Mobile: native Kotlin and Flutter. Design: Figma. AI: OpenAI Codex, Claude, OpenCode, Antigravity (Google DeepMind), ChatGPT Pro.
 
 Q: Do you only use no-code tools?
 A: No. I build fully custom web apps with React, Node.js, Tailwind CSS, JavaScript, and Supabase when needed. My own portfolio is a custom React app with Supabase backend.
 
 Q: Can you help with AI automation?
-A: Yes! I build intelligent workflows using Make.com, Zapier, n8n, Claude Code, and Antigravity — CRM syncing, content pipelines, client reporting, and more.
+A: Yes! I build intelligent workflows using Make.com, Zapier, n8n, OpenAI Codex, Claude, OpenCode, and Antigravity — CRM syncing, content pipelines, client reporting, and more.
 
 Q: Are you experienced in eCommerce?
 A: Absolutely. WooCommerce expert. Notable: TwinTwo (retail marketplace), e-service.parts (UK's first independent spares specialist with complex custom filtering), JamesCrossing, Shopify stores.
@@ -81,8 +81,14 @@ A: SEO is built into every project — meta tags, semantic HTML, Core Web Vitals
 Q: Do you build custom web applications?
 A: Yes. React, Node.js, Express.js, Tailwind CSS, Supabase, SQL — full custom apps when no-code isn't the right fit.
 
+Q: Do you build mobile apps?
+A: Yes. Native Android apps with Kotlin and cross-platform apps with Flutter. I also have 5+ of my own apps published on the Play Store.
+
+Q: How do you use AI in your work?
+A: I use OpenAI Codex, Claude, and OpenCode for design exploration, coding, debugging, and problem-solving — while keeping final quality, strategy, and decisions human.
+
 ${BLOG_ENABLED ? `Q: Do you write technical articles or have a blog?
-A: Yes! Visit the /blog section on my site to read my deep dives on AI-enhanced design engineering, bento-grid conversion architecture, Supabase real-time systems, and tactile micro-interactions.
+A: Yes! Visit the /blog section on my site to read my deep dives on AI-assisted design engineering, bento-grid conversion architecture, Supabase real-time systems, and tactile micro-interactions.
 
 ` : ''}DESIGN & DEVELOPMENT PROCESS
 Q: What is your design process?
@@ -96,7 +102,7 @@ A: Depends on complexity. Landing page: a few days. Small business website: 1-4 
 
 EXPERIENCE & PORTFOLIO
 Q: How much experience do you have?
-A: 5+ years, 150+ websites, clients across 10+ countries. Top Rated on Upwork (100% Job Success Score), Level 2 Seller on Fiverr (4.9 stars, 80+ projects, 57 reviews). Worked at 3 agencies.
+A: 5+ years, 150+ digital projects, clients and teams across 10+ countries. Upwork Top Rated Plus and Fiverr Level 2 Seller. 5+ of my own apps on the Play Store.
 
 Q: What notable projects have you worked on?
 A: e-service.parts (UK's first independent spares specialist — complex WordPress filter), TwinTwo (retail marketplace), Ongaro Metodo (health & wellness Webflow site), Ovulio Baby (fertility app marketing site), Innovation Alliance (global consulting Webflow), Notifi (CRM/SaaS marketing site), James Crossing (European fabrics WordPress), Antico Gusto (restaurant website), Blue Water (luxury towel digital catalog).
@@ -105,7 +111,7 @@ Q: What certifications do you have?
 A: 8 certifications: AI-3D Render Course (2025), Google UX Design Professional Certificate (Coursera, 2024), Master HTML & CSS (Udemy, 2024), Design Sprint Days (Alma Talent Oy, 2024), Responsive Web Design (FreeCodeCamp, 2023), Webflow 101 (Webflow University, 2023), Web Design & Development (LEDP, 2020), Verified Freelancer Certificate (Bangladesh Gov, valid 2026–2029).
 
 Q: Where have you worked professionally?
-A: Fiverr (2020–present), Upwork (2021–present), UI/UX Designer at Vesko (part-time, 2024–2025), No-Code Web Designer at Artic Maze (full-time, 2022–2024), Webflow Developer at Sixforces (40+ projects, 2023).
+A: Fiverr (2020–present), Upwork (2021–present), UI/UX Designer at Vesko (part-time, 2024–2025), WordPress & Webflow Developer at Artic Maze (full-time, 2022–2024), Webflow Developer at Sixforces (freelance, 40+ projects, 2023).
 
 Q: What is your repeat client rate?
 A: 40% — nearly half my clients return for more projects.
@@ -165,7 +171,7 @@ A: Yes. Comfortable with Slack, Teams, Notion, Jira. Worked in teams at Vesko an
 
 TOOLS & TECHNOLOGY
 Q: What AI tools do you use?
-A: Claude Code, Antigravity (Google DeepMind), ChatGPT Pro, Stitch, Make.com, n8n, Zapier. Skills: AI-Assisted Design, Prompt Engineering, AI Content Workflows, Modern Coding, AI UI Generation, Automated Testing.
+A: OpenAI Codex, Claude, OpenCode, Antigravity (Google DeepMind), ChatGPT Pro, Stitch, Make.com, n8n, Zapier. Skills: AI-Assisted Design, Prompt Engineering, AI Content Workflows, Modern Coding, AI UI Generation, Automated Testing.
 
 Q: What animation tools do you use?
 A: GSAP, Framer Motion, Spline 3D, CSS animations/transitions. All accessible, respecting prefers-reduced-motion.
@@ -190,21 +196,23 @@ const WEBSITE_SOURCE = `
 Source: sahedalomsumit.com
 
 HERO / POSITIONING
-- Title: Product Designer & AI-Enhanced Web Developer
-- Tagline: "Where good design meets purposeful code — I build digital experiences that just feel right."
+- Title: Web Designer & Developer
+- Tagline: "You bring the idea. I turn it into a digital product that works."
 - Based in Helsinki, Finland
-- 5+ years | 150+ websites | 10+ countries | Top Rated Plus Upwork (99% JSS) | Level 2 Fiverr Seller
+- 5+ years | 150+ digital projects | clients worldwide | Upwork Top Rated Plus | Fiverr Level 2 Seller | 5+ apps on the Play Store
 
 SERVICES (from site)
-1. Web Design — UI/UX, Figma wireframes, prototyping, design systems
-2. Website Development — Webflow, WordPress, Framer, Kajabi, React
-3. AI Automation — Make.com, n8n, Zapier, Claude Code, custom API workflows
-4. eCommerce — WooCommerce, Shopify, product filtering, checkout optimization
-5. SEO & Performance — 100/100 PageSpeed, Core Web Vitals, structured data
-6. Custom Web Apps — React, Node.js, Supabase, full-stack
+1. UI/UX Design — user-friendly interfaces, wireframes, prototypes, visual design in Figma
+2. Web Design & Development — responsive websites in Webflow, WordPress, Framer, Kajabi
+3. Frontend Development — HTML, CSS, JavaScript, React, Next.js
+4. Backend & Integrations — Supabase, Firebase, databases, APIs, third-party integrations
+5. Mobile App Development — native Kotlin, cross-platform Flutter, Play Store
+6. AI-Assisted Development — OpenAI Codex, Claude, OpenCode for design, coding, debugging, problem-solving
+7. eCommerce & SEO — WooCommerce, Shopify, Core Web Vitals, structured data
+8. Custom Web Apps — React, Next.js, Node.js, Supabase
 
 TECH STACK (from site)
-Webflow · WordPress · Framer · React · Figma · GSAP · Spline 3D · Supabase · Tailwind CSS · Make.com · n8n · Zapier · Claude Code · Antigravity · Stitch
+Webflow · WordPress · Framer · Kajabi · React · Next.js · Figma · GSAP · Spline 3D · Supabase · Firebase · Tailwind CSS · Kotlin · Flutter · Make.com · n8n · Zapier · OpenAI Codex · Claude · OpenCode · Antigravity
 
 PORTFOLIO PROJECTS (from site)
 - e-service.parts: WordPress WooCommerce with complex parts filtering
@@ -223,7 +231,7 @@ TESTIMONIALS (from site)
 - Upwork clients: "most hard-working and committed," "amazing work," "high level of detail and care."
 
 STATS (from site)
-150+ websites | 5+ years | 10+ countries | 100% Job Success (Upwork) | 4.9 stars (Fiverr) | 40% repeat client rate
+150+ digital projects | 5+ years | clients worldwide | 99% Job Success (Upwork Top Rated Plus) | 5.0 stars (Fiverr Level 2) | 5+ own apps on the Play Store
 
 CONTACT (from site)
 sahedalomsumit@gmail.com | WhatsApp: +358 41 576 5539

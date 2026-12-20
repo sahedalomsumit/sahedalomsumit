@@ -53,9 +53,9 @@ export default function FullStackDevelopment() {
     automation: {
       title: 'AI Automation',
       label: 'AI_Module',
-      desc: 'Your best team member doesn\'t sleep, doesn\'t make typos, and never misses a follow-up. I build AI-powered automation workflows that handle the repetitive work — so your team focuses on what actually matters.',
-      deliverables: 'Lead Gen & CRM Flows, Content Pipelines, Client Onboarding, AI Chatbots & Assistants, Data Sync & Integrations, Notification Systems',
-      stack: 'Make.com, n8n, Zapier, Claude / GPT-4, Gemini API, Supabase Functions'
+      desc: 'Your best team member doesn\'t sleep, doesn\'t make typos, and never misses a follow-up. I build AI-powered automation workflows and use OpenAI Codex, Claude, and OpenCode to speed up design, coding, debugging, and problem-solving.',
+      deliverables: 'Lead Gen & CRM Flows, Content Pipelines, Client Onboarding, AI Chatbots & Assistants, Data Sync & Integrations, AI-Assisted Development',
+      stack: 'Make.com, n8n, Zapier, OpenAI Codex, Claude, OpenCode, Supabase Functions'
     },
     seo: {
       title: 'SEO & Optimization',
