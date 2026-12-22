@@ -40,11 +40,6 @@ export function toAbsoluteUrl(url) {
     const cleanPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`
     absolute = `${SITE_URL}${cleanPath}`
   }
-  // Optimize Sanity images for social preview cards (1200x630, JPG format, <300KB for WhatsApp/X/LinkedIn)
-  if (absolute.includes('cdn.sanity.io') && !absolute.includes('w=')) {
-    const separator = absolute.includes('?') ? '&' : '?'
-    return `${absolute}${separator}w=1200&h=630&fit=crop&fm=jpg&q=80`
-  }
   return absolute
 }
 
@@ -70,10 +65,6 @@ export function useSEO({
   description,
   canonical,
   image,
-  type = 'website',
-  publishedTime,
-  author,
-  tags = [],
   noindex = false,
 }) {
   useEffect(() => {
@@ -90,13 +81,13 @@ export function useSEO({
 
     // 3. Standard Meta Description
     setMeta('meta[name="description"]', 'content', activeDescription)
-    setMeta('meta[name="author"]', 'content', author || BASE_TITLE)
+    setMeta('meta[name="author"]', 'content', BASE_TITLE)
 
     // 4. OpenGraph Tags
     setMeta('meta[property="og:title"]', 'content', fullTitle)
     setMeta('meta[property="og:description"]', 'content', activeDescription)
     setMeta('meta[property="og:url"]', 'content', fullCanonical)
-    setMeta('meta[property="og:type"]', 'content', type || 'website')
+    setMeta('meta[property="og:type"]', 'content', 'website')
     setMeta('meta[property="og:site_name"]', 'content', BASE_TITLE)
     setMeta('meta[property="og:image"]', 'content', activeImage)
     setMeta('meta[property="og:image:secure_url"]', 'content', activeImage)
@@ -114,16 +105,7 @@ export function useSEO({
     setMeta('meta[name="twitter:creator"]', 'content', '@sahedalomsumit')
     setMeta('meta[name="twitter:site"]', 'content', '@sahedalomsumit')
 
-    // 6. Article Specific Tags
-    if (type === 'article') {
-      if (publishedTime) {
-        setMeta('meta[property="article:published_time"]', 'content', new Date(publishedTime).toISOString())
-      }
-      setMeta('meta[property="article:author"]', 'content', author || BASE_TITLE)
-      setMeta('meta[property="article:section"]', 'content', 'Technology')
-    }
-
-    // 7. Canonical Link
+    // 6. Canonical Link
     let canonicalEl = document.querySelector('link[rel="canonical"]')
     if (!canonicalEl) {
       canonicalEl = document.createElement('link')
@@ -132,7 +114,7 @@ export function useSEO({
     }
     canonicalEl.setAttribute('href', fullCanonical)
 
-    // 8. Robots Tag
+    // 7. Robots Tag
     let robotsEl = document.querySelector('meta[name="robots"]')
     if (noindex) {
       if (!robotsEl) {
@@ -145,54 +127,11 @@ export function useSEO({
       robotsEl.setAttribute('content', 'index, follow')
     }
 
-    // 9. Article JSON-LD Structured Data
-    let schemaEl = document.getElementById('dynamic-article-ldjson')
-    if (type === 'article') {
-      if (!schemaEl) {
-        schemaEl = document.createElement('script')
-        schemaEl.id = 'dynamic-article-ldjson'
-        schemaEl.type = 'application/ld+json'
-        document.head.appendChild(schemaEl)
-      }
-      const schemaData = {
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        'headline': title || fullTitle,
-        'image': [activeImage],
-        'datePublished': publishedTime ? new Date(publishedTime).toISOString() : new Date().toISOString(),
-        'author': {
-          '@type': 'Person',
-          'name': author || BASE_TITLE,
-          'url': SITE_URL,
-        },
-        'publisher': {
-          '@type': 'Person',
-          'name': BASE_TITLE,
-          'url': SITE_URL,
-          'logo': {
-            '@type': 'ImageObject',
-            'url': `${SITE_URL}/img/favicon-sahed-alom-sumit.png`
-          }
-        },
-        'description': activeDescription,
-        'mainEntityOfPage': {
-          '@type': 'WebPage',
-          '@id': fullCanonical
-        }
-      }
-      schemaEl.textContent = JSON.stringify(schemaData)
-    } else if (schemaEl) {
-      schemaEl.remove()
-    }
-
-    // Cleanup on unmount — restore default site OG metadata
+    // Cleanup on unmount
     return () => {
       if (noindex && robotsEl) {
         robotsEl.setAttribute('content', 'index, follow')
       }
-      if (schemaEl) {
-        schemaEl.remove()
-      }
     }
-  }, [title, description, canonical, image, type, publishedTime, author, tags, noindex])
+  }, [title, description, canonical, image, noindex])
 }

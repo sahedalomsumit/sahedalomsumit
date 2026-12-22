@@ -2,7 +2,6 @@ import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useState, useRef } from 'react'
 import gsap from 'gsap'
 import { useTheme } from '../context/ThemeContext'
-import { BLOG_ENABLED } from '../config/blog.js'
 
 export default function Header() {
     const location = useLocation()
@@ -127,9 +126,8 @@ export default function Header() {
         { to: '/work', label: 'Work', num: '02' },
         { to: '/services', label: 'Services', num: '03' },
         { to: '/process', label: 'Process', num: '04' },
-        ...(BLOG_ENABLED ? [{ to: '/blog', label: 'Blog', num: '05' }] : []),
-        { to: '/faq', label: 'FAQ', num: BLOG_ENABLED ? '06' : '05' },
-        { to: '/estimate', label: 'Estimate', num: BLOG_ENABLED ? '07' : '06' },
+        { to: '/faq', label: 'FAQ', num: '05' },
+        { to: '/estimate', label: 'Estimate', num: '06' },
     ]
 
     const isLinkActive = (to) => {

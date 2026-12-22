@@ -1,136 +1,343 @@
-import "https://esm.sh/@supabase/functions-js/src/edge-runtime.d.ts"
+import {
+  consumeRateLimit,
+  getClientIp,
+  getCors,
+  hashSubject,
+  isJsonContentType,
+  jsonResponse,
+  preflightResponse,
+  readTextLimited,
+  verifyTurnstile,
+} from "../_shared/security.ts";
+import { SYSTEM_PROMPT } from "../_shared/prompt.ts";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
-
-// Fixed Model ID for 2.5 Flash Lite
 const GEMINI_MODEL = "gemini-2.5-flash-lite";
+const MAX_BODY_BYTES = 32 * 1024;
+const MAX_MESSAGES = 20;
+const MAX_MESSAGE_CHARS = 2000;
+const MAX_TOTAL_CHARS = 12000;
+const MAX_OUTPUT_TOKENS = 500;
+const TEMPERATURE = 0.7;
+
+type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
 
 Deno.serve(async (req: Request) => {
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
+  const cors = getCors(req);
+  if (!cors.allowed) {
+    return jsonResponse({ error: "Origin not allowed" }, 403, cors.headers);
+  }
+
+  if (req.method === "OPTIONS") {
+    return preflightResponse(cors.headers);
+  }
+
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405, cors.headers, {
+      Allow: "POST, OPTIONS",
+    });
+  }
+
+  if (!isJsonContentType(req)) {
+    return jsonResponse(
+      { error: "Content-Type must be application/json" },
+      415,
+      cors.headers,
+    );
   }
 
   try {
-    const { messages, temperature, max_tokens, model } = await req.json()
-    const geminiKey = Deno.env.get('GEMINI_API_KEY')
-
-    if (!geminiKey) {
-      return new Response(
-        JSON.stringify({ error: 'Gemini API key is missing' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 500 }
-      )
+    const rawBody = await readTextLimited(req, MAX_BODY_BYTES);
+    if (rawBody === null) {
+      return jsonResponse({ error: "Request is too large" }, 413, cors.headers);
     }
 
-    const selectedModel = model || GEMINI_MODEL
-    console.log(`Calling Gemini API (${selectedModel})...`)
-    
-    const geminiMessages = messages.map((m: any) => ({
-      role: m.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: m.content }]
-    }))
+    let body: unknown;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return jsonResponse({ error: "Invalid JSON body" }, 400, cors.headers);
+    }
 
-    const systemMessage = messages.find((m: any) => m.role === 'system')
-    const contents = geminiMessages.filter((m: any) => m.role !== 'system')
-    const systemInstruction = systemMessage ? { parts: [{ text: systemMessage.content }] } : undefined
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return jsonResponse({ error: "Invalid request body" }, 400, cors.headers);
+    }
+
+    const payload = body as Record<string, unknown>;
+    const rawMessages = payload.messages;
+
+    if (
+      !Array.isArray(rawMessages) ||
+      rawMessages.length < 1 ||
+      rawMessages.length > MAX_MESSAGES
+    ) {
+      return jsonResponse(
+        { error: "Invalid message count" },
+        400,
+        cors.headers,
+      );
+    }
+
+    const messages: ChatMessage[] = [];
+    let totalChars = 0;
+
+    for (const item of rawMessages) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) {
+        return jsonResponse(
+          { error: "Invalid message format" },
+          400,
+          cors.headers,
+        );
+      }
+
+      const message = item as Record<string, unknown>;
+      const rawRole = message.role;
+
+      // Client-supplied system instructions are never trusted or forwarded.
+      if (rawRole === "system") continue;
+
+      const role =
+        rawRole === "user"
+          ? "user"
+          : rawRole === "assistant" || rawRole === "model"
+            ? "assistant"
+            : null;
+
+      if (!role) {
+        return jsonResponse(
+          { error: "Invalid message role" },
+          400,
+          cors.headers,
+        );
+      }
+
+      if (typeof message.content !== "string") {
+        return jsonResponse(
+          { error: "Invalid message content" },
+          400,
+          cors.headers,
+        );
+      }
+
+      const content = message.content.trim();
+      if (content.length < 1 || content.length > MAX_MESSAGE_CHARS) {
+        return jsonResponse(
+          { error: "Message length is out of bounds" },
+          400,
+          cors.headers,
+        );
+      }
+
+      totalChars += content.length;
+      if (totalChars > MAX_TOTAL_CHARS) {
+        return jsonResponse(
+          { error: "Conversation is too long" },
+          400,
+          cors.headers,
+        );
+      }
+
+      messages.push({ role, content });
+    }
+
+    if (messages.length === 0 || !messages.some((m) => m.role === "user")) {
+      return jsonResponse(
+        { error: "At least one user message is required" },
+        400,
+        cors.headers,
+      );
+    }
+
+    if (!Deno.env.get("GEMINI_API_KEY")) {
+      console.error("Chatbot Gemini secret is not configured");
+      return jsonResponse(
+        { error: "Chatbot is temporarily unavailable." },
+        503,
+        cors.headers,
+      );
+    }
+
+    const clientIp = getClientIp(req);
+    const ipHash = await hashSubject(`ip:${clientIp}`);
+
+    const minuteLimit = await consumeRateLimit(
+      "chat_ip_minute",
+      ipHash,
+      12,
+      60,
+    );
+    if (!minuteLimit.allowed) {
+      return jsonResponse(
+        { error: "Too many requests. Please try again shortly." },
+        429,
+        cors.headers,
+        { "Retry-After": String(minuteLimit.retryAfterSeconds) },
+      );
+    }
+
+    const dailyLimit = await consumeRateLimit(
+      "chat_ip_day",
+      ipHash,
+      80,
+      86400,
+    );
+    if (!dailyLimit.allowed) {
+      return jsonResponse(
+        { error: "Daily chat limit reached. Please try again tomorrow." },
+        429,
+        cors.headers,
+        { "Retry-After": String(dailyLimit.retryAfterSeconds) },
+      );
+    }
+
+    const globalHash = await hashSubject("global");
+    const globalLimit = await consumeRateLimit(
+      "chat_global_day",
+      globalHash,
+      2000,
+      86400,
+    );
+    if (!globalLimit.allowed) {
+      return jsonResponse(
+        { error: "Chatbot is temporarily unavailable." },
+        429,
+        cors.headers,
+        { "Retry-After": String(globalLimit.retryAfterSeconds) },
+      );
+    }
+
+    const turnstileToken =
+      payload.turnstileToken ?? payload.turnstile_token ?? null;
+    const turnstileOk = await verifyTurnstile(turnstileToken, clientIp);
+    if (!turnstileOk) {
+      return jsonResponse(
+        { error: "Security check failed. Please try again." },
+        403,
+        cors.headers,
+      );
+    }
+
+    const geminiKey = Deno.env.get("GEMINI_API_KEY")!;
+    const contents = messages.map((message) => ({
+      role: message.role === "assistant" ? "model" : "user",
+      parts: [{ text: message.content }],
+    }));
 
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:streamGenerateContent?key=${geminiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`,
       {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": geminiKey,
+        },
         body: JSON.stringify({
           contents,
-          systemInstruction,
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           generationConfig: {
-            temperature: typeof temperature === 'number' ? temperature : 0.7,
-            maxOutputTokens: max_tokens || 4000,
-          }
-        })
-      }
-    )
+            temperature: TEMPERATURE,
+            maxOutputTokens: MAX_OUTPUT_TOKENS,
+          },
+        }),
+      },
+    );
 
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error(`Gemini Error:`, errText);
-      return new Response(
-        JSON.stringify({ error: `Gemini API Error: ${errText}` }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: response.status }
-      )
+    if (!response.ok || !response.body) {
+      const upstreamError = await response.text().catch(() => "");
+      console.error(
+        "Gemini upstream error",
+        response.status,
+        upstreamError.slice(0, 500),
+      );
+      return jsonResponse(
+        { error: "AI service is temporarily unavailable." },
+        502,
+        cors.headers,
+      );
     }
 
-    const reader = response.body?.getReader();
+    const reader = response.body.getReader();
     const encoder = new TextEncoder();
     const decoder = new TextDecoder();
 
     const stream = new ReadableStream({
       async start(controller) {
-        if (!reader) {
-          controller.close();
-          return;
-        }
+        let buffer = "";
+
+        const emitText = (text: string) => {
+          if (!text) return;
+          controller.enqueue(
+            encoder.encode(
+              `data: ${JSON.stringify({
+                choices: [{ delta: { content: text } }],
+              })}\n\n`,
+            ),
+          );
+        };
+
+        const processLine = (line: string) => {
+          const trimmed = line.trim();
+          if (!trimmed.startsWith("data:")) return;
+          const data = trimmed.slice(5).trim();
+          if (!data || data === "[DONE]") return;
+
+          try {
+            const chunk = JSON.parse(data);
+            const text =
+              chunk?.candidates?.[0]?.content?.parts
+                ?.map((part: { text?: string }) => part?.text ?? "")
+                .join("") ?? "";
+            emitText(text);
+          } catch {
+            // Ignore incomplete/non-JSON SSE lines.
+          }
+        };
+
         try {
-          let buffer = '';
           while (true) {
             const { done, value } = await reader.read();
             if (done) break;
-            
+
             buffer += decoder.decode(value, { stream: true });
-            
-            // The Gemini stream is a JSON array. We need to extract the objects within it.
-            // This loop looks for complete JSON objects by tracking braces.
-            let braceCount = 0;
-            let startIndex = -1;
-            
-            for (let i = 0; i < buffer.length; i++) {
-              if (buffer[i] === '{') {
-                if (braceCount === 0) startIndex = i;
-                braceCount++;
-              } else if (buffer[i] === '}') {
-                braceCount--;
-                if (braceCount === 0 && startIndex !== -1) {
-                  const chunkStr = buffer.substring(startIndex, i + 1);
-                  try {
-                    const chunk = JSON.parse(chunkStr);
-                    const text = chunk.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                    if (text) {
-                      const sseData = `data: ${JSON.stringify({
-                        choices: [{ delta: { content: text } }]
-                      })}\n\n`;
-                      controller.enqueue(encoder.encode(sseData));
-                    }
-                  } catch (e) {
-                    // Not a complete or valid candidates object, ignore
-                  }
-                  // Remove the processed part from the buffer
-                  buffer = buffer.substring(i + 1);
-                  i = -1; // Reset loop
-                  startIndex = -1;
-                }
-              }
-            }
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() ?? "";
+
+            for (const line of lines) processLine(line);
           }
-          controller.enqueue(encoder.encode('data: [DONE]\n\n'));
-        } catch (e) {
-          controller.error(e);
+
+          if (buffer) processLine(buffer);
+          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+        } catch (error) {
+          console.error(
+            "Gemini stream error",
+            error instanceof Error ? error.message : "unknown",
+          );
+          controller.error(error);
         } finally {
           controller.close();
         }
-      }
+      },
     });
 
     return new Response(stream, {
-      headers: { ...corsHeaders, 'Content-Type': 'text/event-stream' }
+      headers: {
+        ...cors.headers,
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
-
   } catch (error) {
-    console.error('Error in gemini-chat function:', error)
-    const message = error instanceof Error ? error.message : 'Unknown error'
-    return new Response(
-      JSON.stringify({ error: message }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
-    )
+    console.error(
+      "gemini-chat error",
+      error instanceof Error ? error.message : "unknown",
+    );
+    return jsonResponse(
+      { error: "Unable to process request." },
+      500,
+      cors.headers,
+    );
   }
-})
+});

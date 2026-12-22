@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import RevealOnScroll from "../components/RevealOnScroll";
 import { useSEO } from "../hooks/useSEO";
 import ContactSection from "../components/ContactSection";
-import { submitEstimateLead, uploadBlueprintPdf } from "../lib/supabase";
+import { submitBlueprintLead } from "../lib/supabase";
+import { getTurnstileToken } from "../lib/turnstile";
 
 export default function Estimate() {
   // Estimate Calculator State
@@ -141,44 +142,36 @@ export default function Estimate() {
       // 1. Local View/Download
       pdf.save(fileName);
 
-      // 2. Binary Extraction & Cloud Persistence
+      // 2. Server-validated submission (CAPTCHA + rate limit + trusted pricing)
       const pdfBlob = pdf.output("blob");
-      const { data: uploadData, error: uploadError } = await uploadBlueprintPdf(
-        pdfBlob,
-        fileName,
+      const turnstileToken = await getTurnstileToken("estimate_lead");
+
+      const formData = new FormData();
+      formData.append("first_name", clientName.trim());
+      formData.append("email", clientEmail.trim());
+      formData.append("project_name", projectName.trim());
+      formData.append("selected_service", scope);
+      formData.append("blueprint_model", projectType);
+      formData.append("additional_pages", String(additionalPages));
+      if (turnstileToken) formData.append("turnstile_token", turnstileToken);
+      formData.append(
+        "pdf",
+        new File([pdfBlob], "estimate-blueprint.pdf", {
+          type: "application/pdf",
+        }),
       );
 
-      if (uploadError) {
-        console.error("SUPABASE STORAGE ERROR:", uploadError);
+      const { data: leadData, error: leadError } =
+        await submitBlueprintLead(formData);
+
+      if (leadError) {
+        console.error("Lead submission failed:", leadError.message);
+        throw new Error(leadError.message);
       }
 
-      // 3. Database Synchronization (linking binary to record)
-      const leadPayload = {
-        first_name: clientName,
-        email: clientEmail,
-        project_name: projectName,
-        reference_number: refNumber,
-        pdf_path: uploadData?.path || null,
-        selected_service: scope,
-        blueprint_model: projectType,
-        additional_pages: additionalPages,
-        hours_min: estimateData.totalMinH,
-        hours_max: estimateData.totalMaxH,
-        price_min: estimateData.minPrice,
-        price_max: estimateData.maxPrice,
-        fixed_price: estimateData.fixedPrice,
-      };
-
-      const { error: dbError } = await submitEstimateLead(leadPayload);
-
-      if (dbError) {
-        console.error("SUPABASE DATABASE ERROR:", dbError);
-        throw new Error(`Database Error: ${dbError.message}`);
-      }
-
-      if (uploadError) {
+      if (leadData?.warning) {
         alert(
-          "Partial Sync: Estimate saved to database, but PDF upload failed. Please check Supabase Storage Policies.",
+          "Partial Sync: Estimate saved to database, but the PDF upload failed.",
         );
       }
 
@@ -189,7 +182,7 @@ export default function Estimate() {
     } catch (err) {
       console.error("Lead sync failed:", err);
       alert(
-        `Backend Sync Failed: ${err.message || "Check browser console for RLS/Network errors."}`,
+        "We couldn't submit your estimate right now. Please try again or contact Sahed directly.",
       );
     } finally {
       setIsGenerating(false);

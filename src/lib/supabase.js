@@ -96,30 +96,34 @@ export async function fetchFaqs() {
   if (error) { console.error('Error fetching faqs:', error); return [] }
   return data
 }
-export async function uploadBlueprintPdf(file, fileName) {
-  if (!supabase) return { error: 'Supabase not configured' }
-  const { data, error } = await supabase.storage
-    .from('blueprints')
-    .upload(fileName, file, {
-      contentType: 'application/pdf',
-      upsert: true
+export async function submitBlueprintLead(formData) {
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return { error: new Error('Lead submission is not configured.') }
+  }
+
+  try {
+    const response = await fetch(`${supabaseUrl}/functions/v1/submit-lead`, {
+      method: 'POST',
+      headers: {
+        apikey: supabaseAnonKey,
+        Authorization: `Bearer ${supabaseAnonKey}`,
+      },
+      body: formData,
     })
 
-  if (error) { console.error('Error uploading PDF:', error); return { error } }
-  return { data }
+    const data = await response.json().catch(() => ({}))
+    if (!response.ok) {
+      return {
+        error: new Error(data?.error || 'Unable to submit your estimate.'),
+      }
+    }
+
+    return { data }
+  } catch (error) {
+    console.error('Error submitting lead:', error)
+    return { error: new Error('Unable to submit your estimate.') }
+  }
 }
-
-export async function submitEstimateLead(leadData) {
-  if (!supabase) return { error: 'Supabase not configured' }
-  const { data, error } = await supabase
-    .from('blueprint_leads')
-    .insert([leadData])
-
-  if (error) { console.error('Error submitting lead:', error); return { error } }
-  return { data }
-}
-
-export const submitQuoteLead = submitEstimateLead
 
 export async function submitSpaLead(leadData) {
   if (!supabase) return { error: 'Supabase not configured' }

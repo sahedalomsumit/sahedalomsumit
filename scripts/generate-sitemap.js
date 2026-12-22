@@ -2,7 +2,6 @@ import { createClient } from '@supabase/supabase-js'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { BLOG_ENABLED } from '../src/config/blog.js'
 
 // Configuration
 const SITE_URL = 'https://sahedalomsumit.com'
@@ -18,7 +17,6 @@ const STATIC_ROUTES = [
   '/work',
   '/process',
   '/faq',
-  ...(BLOG_ENABLED ? ['/blog'] : []),
   '/services',
   '/services/ui-ux-design',
   '/services/full-stack-development',
@@ -28,26 +26,6 @@ const STATIC_ROUTES = [
   '/services/app-development',
   '/estimate'
 ]
-
-async function fetchBlogRoutes() {
-  console.log('Fetching blog post slugs from Sanity CMS...')
-  let blogRoutes = []
-  try {
-    const sanityUrl = `https://vbkdnotg.api.sanity.io/v2024-03-01/data/query/production?query=${encodeURIComponent('*[_type == "post" && defined(slug.current)]{ "slug": slug.current, publishedAt }')}`
-    const res = await fetch(sanityUrl)
-    const json = await res.json()
-    const posts = json?.result || []
-    blogRoutes = posts.map(b => ({
-      url: `/blog/${b.slug}`,
-      lastmod: b.publishedAt ? new Date(b.publishedAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
-    }))
-  } catch (err) {
-    console.warn('Could not fetch blog posts from Sanity for sitemap, continuing:', err)
-  }
-
-  console.log(`Discovered ${blogRoutes.length} blog post pages.`)
-  return blogRoutes
-}
 
 async function generateSitemap() {
   console.log('--- INITIALIZING SITEMAP GENERATION ---')
@@ -70,7 +48,6 @@ async function generateSitemap() {
   }))
 
   console.log(`Discovered ${projectRoutes.length} project pages.`)
-  const blogRoutes = BLOG_ENABLED ? await fetchBlogRoutes() : []
 
   // 2. Build XML string
   const today = new Date().toISOString().split('T')[0]
@@ -96,16 +73,6 @@ async function generateSitemap() {
     <lastmod>${route.lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>\n`
-  })
-
-  // Add Dynamic Blog Routes
-  blogRoutes.forEach(route => {
-    xml += `  <url>
-    <loc>${SITE_URL}${route.url}</loc>
-    <lastmod>${route.lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
   </url>\n`
   })
 

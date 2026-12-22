@@ -1,58 +1,273 @@
-import "https://esm.sh/@supabase/functions-js/src/edge-runtime.d.ts"
+import {
+  consumeRateLimit,
+  getClientIp,
+  getCors,
+  hashSubject,
+  isJsonContentType,
+  jsonResponse,
+  preflightResponse,
+  readTextLimited,
+  verifyTurnstile,
+} from "../_shared/security.ts";
+import { SYSTEM_PROMPT } from "../_shared/prompt.ts";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
+const OPENROUTER_MODEL = "stepfun/step-3.5-flash:free";
+const MAX_BODY_BYTES = 32 * 1024;
+const MAX_MESSAGES = 20;
+const MAX_MESSAGE_CHARS = 2000;
+const MAX_TOTAL_CHARS = 12000;
+const MAX_OUTPUT_TOKENS = 500;
+const TEMPERATURE = 0.7;
+
+type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
 
 Deno.serve(async (req: Request) => {
-  // Handle CORS preflight
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
+  const cors = getCors(req);
+  if (!cors.allowed) {
+    return jsonResponse({ error: "Origin not allowed" }, 403, cors.headers);
+  }
+
+  if (req.method === "OPTIONS") {
+    return preflightResponse(cors.headers);
+  }
+
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405, cors.headers, {
+      Allow: "POST, OPTIONS",
+    });
+  }
+
+  if (!isJsonContentType(req)) {
+    return jsonResponse(
+      { error: "Content-Type must be application/json" },
+      415,
+      cors.headers,
+    );
   }
 
   try {
-    const { model, messages, temperature, max_tokens } = await req.json()
-    const apiKey = Deno.env.get('OPENROUTER_API_KEY')
-
-    if (!apiKey) {
-      console.error('OPENROUTER_API_KEY is not set')
-      return new Response(
-        JSON.stringify({ error: 'API key configuration error' }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 500 }
-      )
+    const rawBody = await readTextLimited(req, MAX_BODY_BYTES);
+    if (rawBody === null) {
+      return jsonResponse({ error: "Request is too large" }, 413, cors.headers);
     }
 
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://sahedalomsumit.com',
-        'X-Title': 'Sahed Portfolio Bot',
+    let body: unknown;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return jsonResponse({ error: "Invalid JSON body" }, 400, cors.headers);
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return jsonResponse({ error: "Invalid request body" }, 400, cors.headers);
+    }
+
+    const payload = body as Record<string, unknown>;
+    const rawMessages = payload.messages;
+
+    if (
+      !Array.isArray(rawMessages) ||
+      rawMessages.length < 1 ||
+      rawMessages.length > MAX_MESSAGES
+    ) {
+      return jsonResponse(
+        { error: "Invalid message count" },
+        400,
+        cors.headers,
+      );
+    }
+
+    const messages: ChatMessage[] = [];
+    let totalChars = 0;
+
+    for (const item of rawMessages) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) {
+        return jsonResponse(
+          { error: "Invalid message format" },
+          400,
+          cors.headers,
+        );
+      }
+
+      const message = item as Record<string, unknown>;
+      const rawRole = message.role;
+      if (rawRole === "system") continue;
+
+      const role =
+        rawRole === "user"
+          ? "user"
+          : rawRole === "assistant" || rawRole === "model"
+            ? "assistant"
+            : null;
+
+      if (!role) {
+        return jsonResponse(
+          { error: "Invalid message role" },
+          400,
+          cors.headers,
+        );
+      }
+
+      if (typeof message.content !== "string") {
+        return jsonResponse(
+          { error: "Invalid message content" },
+          400,
+          cors.headers,
+        );
+      }
+
+      const content = message.content.trim();
+      if (content.length < 1 || content.length > MAX_MESSAGE_CHARS) {
+        return jsonResponse(
+          { error: "Message length is out of bounds" },
+          400,
+          cors.headers,
+        );
+      }
+
+      totalChars += content.length;
+      if (totalChars > MAX_TOTAL_CHARS) {
+        return jsonResponse(
+          { error: "Conversation is too long" },
+          400,
+          cors.headers,
+        );
+      }
+
+      messages.push({ role, content });
+    }
+
+    if (messages.length === 0 || !messages.some((m) => m.role === "user")) {
+      return jsonResponse(
+        { error: "At least one user message is required" },
+        400,
+        cors.headers,
+      );
+    }
+
+    const apiKey = Deno.env.get("OPENROUTER_API_KEY");
+    if (!apiKey) {
+      console.error("OpenRouter chatbot secret is not configured");
+      return jsonResponse(
+        { error: "Chatbot is temporarily unavailable." },
+        503,
+        cors.headers,
+      );
+    }
+
+    const clientIp = getClientIp(req);
+    const ipHash = await hashSubject(`ip:${clientIp}`);
+
+    const minuteLimit = await consumeRateLimit(
+      "chat_ip_minute",
+      ipHash,
+      12,
+      60,
+    );
+    if (!minuteLimit.allowed) {
+      return jsonResponse(
+        { error: "Too many requests. Please try again shortly." },
+        429,
+        cors.headers,
+        { "Retry-After": String(minuteLimit.retryAfterSeconds) },
+      );
+    }
+
+    const dailyLimit = await consumeRateLimit(
+      "chat_ip_day",
+      ipHash,
+      80,
+      86400,
+    );
+    if (!dailyLimit.allowed) {
+      return jsonResponse(
+        { error: "Daily chat limit reached. Please try again tomorrow." },
+        429,
+        cors.headers,
+        { "Retry-After": String(dailyLimit.retryAfterSeconds) },
+      );
+    }
+
+    const globalHash = await hashSubject("global");
+    const globalLimit = await consumeRateLimit(
+      "chat_global_day",
+      globalHash,
+      2000,
+      86400,
+    );
+    if (!globalLimit.allowed) {
+      return jsonResponse(
+        { error: "Chatbot is temporarily unavailable." },
+        429,
+        cors.headers,
+        { "Retry-After": String(globalLimit.retryAfterSeconds) },
+      );
+    }
+
+    const turnstileToken =
+      payload.turnstileToken ?? payload.turnstile_token ?? null;
+    const turnstileOk = await verifyTurnstile(turnstileToken, clientIp);
+    if (!turnstileOk) {
+      return jsonResponse(
+        { error: "Security check failed. Please try again." },
+        403,
+        cors.headers,
+      );
+    }
+
+    const response = await fetch(
+      "https://openrouter.ai/api/v1/chat/completions",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://sahedalomsumit.com",
+          "X-Title": "Sahed Portfolio Bot",
+        },
+        body: JSON.stringify({
+          model: OPENROUTER_MODEL,
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            ...messages,
+          ],
+          temperature: TEMPERATURE,
+          max_tokens: MAX_OUTPUT_TOKENS,
+          stream: true,
+        }),
       },
-      body: JSON.stringify({
-        model: model || 'stepfun/step-3.5-flash:free',
-        messages,
-        temperature: temperature || 0.7,
-        max_tokens: max_tokens || 500,
-        stream: true,
-      }),
-    })
+    );
+
+    if (!response.ok || !response.body) {
+      console.error("OpenRouter upstream error", response.status);
+      return jsonResponse(
+        { error: "AI service is temporarily unavailable." },
+        502,
+        cors.headers,
+      );
+    }
 
     return new Response(response.body, {
-      headers: { ...corsHeaders, 'Content-Type': 'text/event-stream' },
-      status: response.status,
-    })
-
+      status: 200,
+      headers: {
+        ...cors.headers,
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
   } catch (error) {
-    console.error('Error in openrouter-chat function:', error)
-    const message = error instanceof Error ? error.message : 'Unknown error'
-    return new Response(
-      JSON.stringify({ error: message }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
-    )
+    console.error(
+      "openrouter-chat error",
+      error instanceof Error ? error.message : "unknown",
+    );
+    return jsonResponse(
+      { error: "Unable to process request." },
+      500,
+      cors.headers,
+    );
   }
-})
-
-
+});

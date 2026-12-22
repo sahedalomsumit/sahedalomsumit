@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /sanity
 Disallow: /admin
 Allow: /
 

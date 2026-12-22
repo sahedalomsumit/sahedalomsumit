@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import packageMetadata from "../../package.json";
-import { BLOG_ENABLED } from "../config/blog.js";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -72,13 +71,6 @@ export default function Footer() {
                 Knowledge Base (FAQ)
               </Link>
             </li>
-            {BLOG_ENABLED && (
-              <li>
-                <Link to="/blog" className="hover:text-violet-400 transition-colors">
-                  Blog & Insights
-                </Link>
-              </li>
-            )}
             <li>
               <Link to="/estimate" className="text-emerald-400 hover:underline font-semibold flex items-center gap-1">
                 <span>Project Estimator</span>

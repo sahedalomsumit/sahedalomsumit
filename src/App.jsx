@@ -4,7 +4,6 @@ import { ThemeProvider } from "./context/ThemeContext";
 import CustomCursor from "./components/CustomCursor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import { BLOG_ENABLED } from "./config/blog.js";
 
 // Lazy-loaded routes for optimal bundle chunking and performance
 const Home = lazy(() => import("./pages/Home"));
@@ -20,9 +19,6 @@ const AppDevelopment = lazy(() => import("./pages/AppDevelopment"));
 const FramerDevelopment = lazy(() => import("./pages/FramerDevelopment"));
 const KajabiDevelopment = lazy(() => import("./pages/KajabiDevelopment"));
 const Estimate = lazy(() => import("./pages/Estimate"));
-const Blog = BLOG_ENABLED ? lazy(() => import("./pages/Blog")) : null;
-const BlogPostDetail = BLOG_ENABLED ? lazy(() => import("./pages/BlogPostDetail")) : null;
-const SanityStudio = BLOG_ENABLED ? lazy(() => import("./pages/SanityStudio")) : null;
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Lazy-load floating AI chatbot to keep initial bundle ultra-lean
@@ -80,20 +76,6 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const location = useLocation();
-  const isSanityStudio = location.pathname.startsWith('/sanity');
-
-  if (BLOG_ENABLED && isSanityStudio) {
-    return (
-      <Suspense fallback={<PageLoader />}>
-        <Routes>
-          <Route path="/sanity/*" element={<SanityStudio />} />
-          <Route path="/sanity" element={<SanityStudio />} />
-        </Routes>
-      </Suspense>
-    );
-  }
-
   return (
     <ThemeProvider>
       <ScrollToTop />
@@ -122,12 +104,6 @@ export default function App() {
             <Route path="/services/tools" element={<Navigate to="/services/app-development" replace />} />
             <Route path="/estimate" element={<Estimate />} />
             <Route path="/quote" element={<Navigate to="/estimate" replace />} />
-            {BLOG_ENABLED && (
-              <>
-                <Route path="/blog" element={<Blog />} />
-                <Route path="/blog/:slug" element={<BlogPostDetail />} />
-              </>
-            )}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
