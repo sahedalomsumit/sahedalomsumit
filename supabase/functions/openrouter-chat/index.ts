@@ -11,7 +11,7 @@ import {
 } from "../_shared/security.ts";
 import { SYSTEM_PROMPT } from "../_shared/prompt.ts";
 
-const OPENROUTER_MODEL = "stepfun/step-3.5-flash:free";
+const OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free";
 const MAX_BODY_BYTES = 32 * 1024;
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 2000;
@@ -236,13 +236,19 @@ Deno.serve(async (req: Request) => {
           ],
           temperature: TEMPERATURE,
           max_tokens: MAX_OUTPUT_TOKENS,
+          reasoning: { enabled: false },
           stream: true,
         }),
       },
     );
 
     if (!response.ok || !response.body) {
-      console.error("OpenRouter upstream error", response.status);
+      const upstreamError = await response.text().catch(() => "");
+      console.error(
+        "OpenRouter upstream error",
+        response.status,
+        upstreamError.slice(0, 300),
+      );
       return jsonResponse(
         { error: "AI service is temporarily unavailable." },
         502,

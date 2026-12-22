@@ -12,6 +12,7 @@ import {
 import { SYSTEM_PROMPT } from "../_shared/prompt.ts";
 
 const GEMINI_MODEL = "gemini-2.5-flash-lite";
+const OPENROUTER_MODEL = "nvidia/nemotron-3.5-lightning:free";
 const MAX_BODY_BYTES = 32 * 1024;
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 2000;
@@ -249,8 +250,55 @@ Deno.serve(async (req: Request) => {
       console.error(
         "Gemini upstream error",
         response.status,
-        upstreamError.slice(0, 500),
+        upstreamError.slice(0, 300),
       );
+
+      const openRouterKey = Deno.env.get("OPENROUTER_API_KEY");
+      if (openRouterKey) {
+        const fallback = await fetch(
+          "https://openrouter.ai/api/v1/chat/completions",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${openRouterKey}`,
+              "Content-Type": "application/json",
+              "HTTP-Referer": "https://sahedalomsumit.com",
+              "X-Title": "Sahed Portfolio Bot",
+            },
+            body: JSON.stringify({
+              model: OPENROUTER_MODEL,
+              messages: [
+                { role: "system", content: SYSTEM_PROMPT },
+                ...messages,
+              ],
+              temperature: TEMPERATURE,
+              max_tokens: MAX_OUTPUT_TOKENS,
+              reasoning: { enabled: false },
+              stream: true,
+            }),
+          },
+        );
+
+        if (fallback.ok && fallback.body) {
+          return new Response(fallback.body, {
+            status: 200,
+            headers: {
+              ...cors.headers,
+              "Content-Type": "text/event-stream; charset=utf-8",
+              "Cache-Control": "no-store",
+              "X-Content-Type-Options": "nosniff",
+            },
+          });
+        }
+
+        const fallbackError = await fallback.text().catch(() => "");
+        console.error(
+          "OpenRouter fallback error",
+          fallback.status,
+          fallbackError.slice(0, 300),
+        );
+      }
+
       return jsonResponse(
         { error: "AI service is temporarily unavailable." },
         502,
