@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client';
+
+import Link from 'next/link'
 
 export default function ProjectCard({ project, layout = 'grid' }) {
   const isGrid = layout === 'grid'
@@ -10,7 +12,7 @@ export default function ProjectCard({ project, layout = 'grid' }) {
   return (
     <div className="group relative">
       <Link
-        to={`/work/${project.slug}`}
+        href={`/work/${project.slug}`}
         className="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
         aria-label={`View ${project.title} case study`}
       />

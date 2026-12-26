@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -12,7 +14,8 @@ export default function RevealOnScroll({ children, className = '', delay = 0, di
     if (!el) return
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      gsap.set(el, { clearProps: 'all' })
+      el.style.opacity = '1'
+      gsap.set(el, { clearProps: 'transform' })
       return
     }
 
@@ -67,7 +70,7 @@ export default function RevealOnScroll({ children, className = '', delay = 0, di
   }, [delay, direction])
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} style={{ opacity: 0 }}>
       {children}
     </div>
   )

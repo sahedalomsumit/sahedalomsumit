@@ -1,5 +1,7 @@
+'use client';
+
 import React from "react";
-import { Link } from "react-router-dom";
+import Link from 'next/link'
 import packageMetadata from "../../package.json";
 
 export default function Footer() {
@@ -20,7 +22,7 @@ export default function Footer() {
       <div className="site-footer-inner grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-12 relative z-10 justify-between">
         {/* Brand Column */}
         <div className="col-span-2 md:col-span-1 lg:col-span-1">
-          <Link to="/" className="inline-block group">
+          <Link href="/" className="inline-block group">
             <img
               src="/img/logo-sahed-alom-sumit.png"
               alt="Sahed Alom Sumit Transparent Logo"
@@ -47,32 +49,32 @@ export default function Footer() {
           </h4>
           <ul className="space-y-3 text-xs" style={{ color: 'var(--text-muted)' }}>
             <li>
-              <Link to="/" className="hover:text-violet-400 transition-colors">
+              <Link href="/" className="hover:text-violet-400 transition-colors">
                 Home
               </Link>
             </li>
             <li>
-              <Link to="/work" className="hover:text-violet-400 transition-colors">
+              <Link href="/work" className="hover:text-violet-400 transition-colors">
                 Selected Work
               </Link>
             </li>
             <li>
-              <Link to="/services" className="hover:text-violet-400 transition-colors">
+              <Link href="/services" className="hover:text-violet-400 transition-colors">
                 Services
               </Link>
             </li>
             <li>
-              <Link to="/process" className="hover:text-violet-400 transition-colors">
+              <Link href="/process" className="hover:text-violet-400 transition-colors">
                 Design Process
               </Link>
             </li>
             <li>
-              <Link to="/faq" className="hover:text-violet-400 transition-colors">
+              <Link href="/faq" className="hover:text-violet-400 transition-colors">
                 Knowledge Base (FAQ)
               </Link>
             </li>
             <li>
-              <Link to="/estimate" className="text-emerald-400 hover:underline font-semibold flex items-center gap-1">
+              <Link href="/estimate" className="text-emerald-400 hover:underline font-semibold flex items-center gap-1">
                 <span>Project Estimator</span>
                 <span>↗</span>
               </Link>
@@ -87,27 +89,27 @@ export default function Footer() {
           </h4>
           <ul className="space-y-3 text-xs" style={{ color: 'var(--text-muted)' }}>
             <li>
-              <Link to="/work/twintwo" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
+              <Link href="/work/twintwo" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
                 TwinTwo
               </Link>
             </li>
             <li>
-              <Link to="/work/ongaro-metodo" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
+              <Link href="/work/metodo-ongaro" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
                 Ongaro Metodo
               </Link>
             </li>
             <li>
-              <Link to="/work/e-service" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
+              <Link href="/work/e-service" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
                 E-Service Platform
               </Link>
             </li>
             <li>
-              <Link to="/work/notifi" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
+              <Link href="/work/notifi" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
                 Notifi AI
               </Link>
             </li>
             <li>
-              <Link to="/work/ovulio-baby" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
+              <Link href="/work/ovulio-baby" className="hover:text-white transition-colors" style={{ color: 'var(--text-main)' }}>
                 Ovulio Baby
               </Link>
             </li>
@@ -121,22 +123,22 @@ export default function Footer() {
           </h4>
           <ul className="space-y-3 text-xs" style={{ color: 'var(--text-muted)' }}>
             <li>
-              <Link to="/services/full-stack-development" className="hover:text-white transition-colors">
+              <Link href="/services/full-stack-development" className="hover:text-white transition-colors">
                 Full-Stack Development
               </Link>
             </li>
             <li>
-              <Link to="/services/low-no-code-development" className="hover:text-white transition-colors">
+              <Link href="/services/low-no-code-development" className="hover:text-white transition-colors">
                 Low/No-Code & CMS
               </Link>
             </li>
             <li>
-              <Link to="/services/ui-ux-design" className="hover:text-white transition-colors">
+              <Link href="/services/ui-ux-design" className="hover:text-white transition-colors">
                 UI/UX Design
               </Link>
             </li>
             <li>
-              <Link to="/services/app-development" className="hover:text-white transition-colors">
+              <Link href="/services/app-development" className="hover:text-white transition-colors">
                 App Development & Tools
               </Link>
             </li>
@@ -152,7 +154,7 @@ export default function Footer() {
             {personalProjects.map(project => (
               <li key={project.slug}>
                 <Link
-                  to={`/work/${project.slug}`}
+                  href={`/work/${project.slug}`}
                   className="hover:text-violet-400 transition-colors"
                 >
                   {project.title}

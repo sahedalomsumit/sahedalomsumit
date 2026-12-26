@@ -1,47 +1,17 @@
+'use client'
+
 import { useEffect } from 'react'
+import {
+  BASE_TITLE,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_IMAGE,
+  SITE_URL,
+  formatDocumentTitle,
+  getImageType,
+  toAbsoluteUrl,
+} from '../lib/seo'
 
-const BASE_TITLE = 'Sahed Alom Sumit'
-const DEFAULT_IMAGE = 'https://sahedalomsumit.com/img/og-image-sahedalomsumit.jpg'
-const SITE_URL = 'https://sahedalomsumit.com'
-const DEFAULT_DESCRIPTION = "Sahed Alom Sumit is a Web Designer & Developer based in Helsinki, Finland. You bring the idea. I turn it into a digital product that works. 150+ digital projects delivered for founders, brands, and agencies worldwide."
-
-export function formatDocumentTitle(title) {
-  if (!title || !title.trim()) {
-    return `${BASE_TITLE} | Web Designer & Developer`
-  }
-
-  let clean = title.trim()
-
-  // Remove any redundant trailing separator + "Sahed Alom Sumit" (e.g. " | Sahed Alom Sumit")
-  const trailingRegex = new RegExp(`\\s*[|—–-]\\s*${BASE_TITLE}$`, 'i')
-  while (trailingRegex.test(clean)) {
-    clean = clean.replace(trailingRegex, '').trim()
-  }
-
-  if (!clean) {
-    return `${BASE_TITLE} | Web Designer & Developer`
-  }
-
-  // If the title already starts with "Sahed Alom Sumit" (e.g. Home page title), do not append duplicate to the end
-  if (clean.toLowerCase().startsWith(BASE_TITLE.toLowerCase())) {
-    return clean
-  }
-
-  return `${clean} | ${BASE_TITLE}`
-}
-
-export function toAbsoluteUrl(url) {
-  if (!url || typeof url !== 'string' || !url.trim()) {
-    return DEFAULT_IMAGE
-  }
-  const trimmed = url.trim()
-  let absolute = trimmed
-  if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
-    const cleanPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`
-    absolute = `${SITE_URL}${cleanPath}`
-  }
-  return absolute
-}
+export { formatDocumentTitle, toAbsoluteUrl }
 
 function setMeta(selector, attribute, value) {
   if (!value) return
@@ -75,6 +45,7 @@ export function useSEO({
     // 2. Description & Image
     const activeDescription = description || DEFAULT_DESCRIPTION
     const activeImage = toAbsoluteUrl(image)
+    const isDefaultImage = activeImage === DEFAULT_IMAGE
     const fullCanonical = canonical
       ? `${SITE_URL}${canonical.startsWith('/') ? '' : '/'}${canonical}`
       : `${SITE_URL}/`
@@ -92,9 +63,11 @@ export function useSEO({
     setMeta('meta[property="og:image"]', 'content', activeImage)
     setMeta('meta[property="og:image:secure_url"]', 'content', activeImage)
     setMeta('meta[property="og:image:alt"]', 'content', title || BASE_TITLE)
-    setMeta('meta[property="og:image:width"]', 'content', '1733')
-    setMeta('meta[property="og:image:height"]', 'content', '907')
-    setMeta('meta[property="og:image:type"]', 'content', 'image/jpeg')
+    if (isDefaultImage) {
+      setMeta('meta[property="og:image:width"]', 'content', '1733')
+      setMeta('meta[property="og:image:height"]', 'content', '907')
+    }
+    setMeta('meta[property="og:image:type"]', 'content', getImageType(activeImage))
 
     // 5. Twitter Card Tags
     setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image')

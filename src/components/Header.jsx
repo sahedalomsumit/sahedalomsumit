@@ -1,10 +1,13 @@
-import { Link, useLocation } from 'react-router-dom'
+'use client';
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState, useRef } from 'react'
 import gsap from 'gsap'
 import { useTheme } from '../context/ThemeContext'
 
 export default function Header() {
-    const location = useLocation()
+    const pathname = usePathname()
     const [scrolled, setScrolled] = useState(false)
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [helsinkiTime, setHelsinkiTime] = useState('')
@@ -131,10 +134,10 @@ export default function Header() {
     ]
 
     const isLinkActive = (to) => {
-        if (to === '/') return location.pathname === '/'
-        if (to === '/work') return location.pathname.startsWith('/work') || location.pathname.startsWith('/portfolio')
-        if (to === '/estimate') return location.pathname === '/estimate' || location.pathname === '/quote'
-        return location.pathname.startsWith(to)
+        if (to === '/') return pathname === '/'
+        if (to === '/work') return pathname.startsWith('/work') || pathname.startsWith('/portfolio')
+        if (to === '/estimate') return pathname === '/estimate' || pathname === '/quote'
+        return pathname.startsWith(to)
     }
 
     const closeMenu = () => setIsMenuOpen(false)
@@ -213,7 +216,7 @@ export default function Header() {
                 {/* Main Navigation Bar */}
                 <div className="site-header-inner px-4 sm:px-6 max-w-7xl mx-auto flex items-center justify-between">
                     {/* Brand */}
-                    <Link to="/" onClick={closeMenu} className="site-brand flex min-w-0 items-center gap-2 md:gap-3.5 group cursor-pointer z-[60]">
+                    <Link href="/" onClick={closeMenu} className="site-brand flex min-w-0 items-center gap-2 md:gap-3.5 group cursor-pointer z-[60]">
                         <div className="relative">
                             <img
                                 className="sas-logo transition-transform duration-300 group-hover:scale-105 w-28 md:w-32"
@@ -245,7 +248,7 @@ export default function Header() {
                             return (
                                 <Link
                                     key={link.to}
-                                    to={link.to}
+                                    href={link.to}
                                     aria-current={isActive ? 'page' : undefined}
                                     className={`site-nav-link relative px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${isActive ? 'is-active' : ''}`}
                                 >
@@ -258,7 +261,7 @@ export default function Header() {
                     {/* Right Action Group */}
                     <div className="site-header-actions hidden md:flex items-center gap-3">
                         <Link
-                            to="/#contact"
+                            href="/#contact"
                             onClick={scrollToContact}
                             className="site-header-cta shimmer-button flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all shadow-md transform hover:-translate-y-0.5 hover:shadow-violet-500/20"
                             style={{
@@ -354,7 +357,7 @@ export default function Header() {
                 {/* Mobile Drawer Top Bar - Replaces the navbar when open */}
                 <div className="flex justify-between items-center w-full pb-4 border-b shrink-0" style={{ borderColor: 'var(--border)' }}>
                     <div className="flex items-center gap-2.5">
-                        <Link to="/" onClick={closeMenu} className="group flex items-center gap-2">
+                        <Link href="/" onClick={closeMenu} className="group flex items-center gap-2">
                             <img
                                 className="sas-logo w-24 xs:w-28 transition-transform duration-300 group-hover:scale-105"
                                 src="/img/logo-sahed-alom-sumit.png"
@@ -413,7 +416,7 @@ export default function Header() {
                     {navLinks.map((link, i) => (
                         <Link
                             key={link.to}
-                            to={link.to}
+                            href={link.to}
                             onClick={closeMenu}
                             ref={el => linkRef.current[i] = el}
                             className="group flex items-center justify-between py-2 border-b transition-colors"
@@ -436,7 +439,7 @@ export default function Header() {
                 {/* Drawer Footer CTA */}
                 <div ref={el => linkRef.current[navLinks.length] = el} className="flex flex-col gap-4 shrink-0 pt-2 pb-2">
                     <Link
-                        to="/#contact"
+                        href="/#contact"
                         onClick={scrollToContact}
                         className="site-header-cta shimmer-button flex w-full items-center justify-center gap-2 px-5 py-3.5 sm:py-4 rounded-full text-sm font-semibold tracking-wide transition-all shadow-md"
                         style={{

@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link'
 import RevealOnScroll from './RevealOnScroll';
 import TechIcon from './TechIcon';
 
@@ -25,7 +27,7 @@ export default function HubNavigation({ currentSlug }) {
               <span className="[overflow-wrap:anywhere]">Explore_Other_Service_Architecture</span>
             </div>
             <Link 
-              to="/services" 
+              href="/services" 
               className="font-mono text-[10px] text-emerald-500 uppercase tracking-widest hover:text-white transition-colors whitespace-nowrap"
             >
               View_All_Services →
@@ -36,7 +38,7 @@ export default function HubNavigation({ currentSlug }) {
             {otherHubs.map((hub) => (
               <Link 
                 key={hub.slug}
-                to={`/services/${hub.slug}`}
+                href={`/services/${hub.slug}`}
                 className={`bento-card p-6 group border-${hub.color}-500/10 bg-white/[0.01] hover:bg-${hub.color}-500/5 transition-all flex flex-col justify-between h-full`}
               >
                 <div>

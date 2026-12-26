@@ -1,38 +1,9 @@
 [build]
   command = "npm run build"
-  publish = "dist"
+  publish = ".next"
 
-[[redirects]]
-  from = "/portfolio/*"
-  to = "/work/:splat"
-  status = 301
+[build.environment]
+  NODE_VERSION = "22"
 
-[[redirects]]
-  from = "/portfolio"
-  to = "/work"
-  status = 301
-
-[[redirects]]
-  from = "/quote"
-  to = "/estimate"
-  status = 301
-
-[[redirects]]
-  from = "/spa-burn"
-  to = "/spa-bern"
-  status = 301
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    X-Frame-Options = "DENY"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-rglx3p7B4V9jFHuhVtA4mo+k7dDtvDBUlScNZ7MF3V8=' 'sha256-Z8D1GYtjX+sLhLQG7cgYXHQhJkNSO+MAVvQGDgiwxIs=' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google.com https://www.google-analytics.com https://*.google-analytics.com; connect-src 'self' https://zcfvrxvttbyhmemdyxfw.supabase.co wss://zcfvrxvttbyhmemdyxfw.supabase.co https://www.googletagmanager.com https://www.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://challenges.cloudflare.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

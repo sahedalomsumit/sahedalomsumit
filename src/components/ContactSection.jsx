@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client';
+
+import Link from 'next/link'
 import { useState } from 'react'
 
 export default function ContactSection() {
@@ -122,7 +124,7 @@ export default function ContactSection() {
           </div>
 
           <Link
-            to="/estimate"
+            href="/estimate"
             className="shimmer-button w-full sm:w-auto px-8 py-4 rounded-full text-xs font-bold tracking-wider uppercase whitespace-nowrap shadow-xl transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
             style={{
               backgroundColor: 'var(--hire-btn-bg)',
