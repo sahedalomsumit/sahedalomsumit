@@ -7,8 +7,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
   const buildVersion = packageMetadata.version;
   const personalProjects = [
-    { slug: "salah-tracker-app", title: "Salah Tracker" },
-    { slug: "money-tracker-app", title: "Money Tracker" },
+    { slug: "salah-tracker-app", title: "Salah Tracker App" },
+    { slug: "money-tracker-app", title: "Money Tracker App" },
     { slug: "my-own-vocabulary", title: "My Own Vocabulary" },
     { slug: "document-viewer", title: "Document Viewer" },
     { slug: "app-blocker-pro", title: "App Blocker Pro" },
@@ -31,8 +31,10 @@ export default function Footer() {
               className="sas-logo transition-transform duration-300 group-hover:scale-105 w-28 md:w-32 h-auto"
             />
           </Link>
-          <p className="mt-4 text-xs leading-relaxed max-w-[200px]" style={{ color: 'var(--text-muted)' }}>
-            Web Designer & Developer. Based in Helsinki, Finland — building digital products that work.
+          <p className="mt-4 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            Web Designer & Developer — Based in Helsinki, Finland.
+            <br />
+            "You bring the idea. I turn it into a digital product that works."
           </p>
           <div className="mt-5 flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -115,7 +117,7 @@ export default function Footer() {
         </div>
 
         {/* Services Master */}
-        <div>
+        <div className="hidden md:block">
           <h4 className="text-xs font-mono font-bold uppercase tracking-wider mb-6 text-violet-400">
             Services
           </h4>

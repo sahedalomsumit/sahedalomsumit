@@ -94,7 +94,8 @@ export default function ProjectDetail({ initialProject = null, initialAdjacent =
                 width={0}
                 height={0}
                 sizes="(min-width: 1280px) 1216px, 100vw"
-                priority
+                preload
+                fetchPriority="high"
                 style={{ width: '100%', height: 'auto' }}
                 className="object-contain"
               />

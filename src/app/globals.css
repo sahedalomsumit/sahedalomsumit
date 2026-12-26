@@ -1527,3 +1527,9 @@ main > header p + * {
     transition-delay: 0ms !important;
   }
 }
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+

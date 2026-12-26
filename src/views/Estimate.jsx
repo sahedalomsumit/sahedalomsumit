@@ -525,7 +525,7 @@ export default function Estimate() {
                     width={832}
                     height={320}
                     sizes="128px"
-                    priority
+                    loading="eager"
                     className="w-32 h-auto object-contain"
                   />
                 </div>

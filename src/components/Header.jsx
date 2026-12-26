@@ -12,10 +12,37 @@ export default function Header() {
     const [scrolled, setScrolled] = useState(false)
     const [isMenuOpen, setIsMenuOpen] = useState(false)
     const [helsinkiTime, setHelsinkiTime] = useState('')
+    const [copiedEmail, setCopiedEmail] = useState(false)
     const menuRef = useRef(null)
     const linkRef = useRef([])
     const bodyOverflowBeforeMenuRef = useRef('')
+    const copyTimeoutRef = useRef(null)
     const { theme, toggleTheme } = useTheme()
+
+    const copyEmail = async () => {
+        const email = 'sahedalomsumit@gmail.com'
+        try {
+            await navigator.clipboard.writeText(email)
+        } catch {
+            const textarea = document.createElement('textarea')
+            textarea.value = email
+            textarea.style.position = 'fixed'
+            textarea.style.opacity = '0'
+            document.body.appendChild(textarea)
+            textarea.select()
+            document.execCommand('copy')
+            document.body.removeChild(textarea)
+        }
+        setCopiedEmail(true)
+        if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current)
+        copyTimeoutRef.current = setTimeout(() => setCopiedEmail(false), 2000)
+    }
+
+    useEffect(() => {
+        return () => {
+            if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current)
+        }
+    }, [])
 
     // Real-time Helsinki Clock
     useEffect(() => {
@@ -187,17 +214,19 @@ export default function Header() {
                                 </span>
                             )}
                             <span className="text-gray-600">|</span>
-                            <a
-                                href="https://wa.me/+358415765539"
-                                className="hover:text-emerald-400 transition-colors flex items-center gap-1.5 font-medium"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                            <button
+                                type="button"
+                                onClick={copyEmail}
+                                className="hover:text-emerald-400 transition-colors flex items-center gap-1.5 font-medium cursor-pointer"
+                                title="Copy email address"
+                                aria-label="Copy email address"
                             >
-                                <svg className="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+                                <svg className="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                                    <path d="m22 7-10 7L2 7" />
                                 </svg>
-                                Direct WhatsApp
-                            </a>
+                                {copiedEmail ? 'Email Copied!' : 'sahedalomsumit@gmail.com'}
+                            </button>
                             <span className="text-gray-600">|</span>
                             <a
                                 href="/img/web_designer_developer-sahedalomsumit.pdf"
@@ -226,7 +255,8 @@ export default function Header() {
                                 width={832}
                                 height={320}
                                 sizes="128px"
-                                priority
+                                preload
+                                fetchPriority="high"
                             />
                             <div className="absolute -inset-1 rounded-lg bg-violet-500/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>
@@ -372,10 +402,19 @@ export default function Header() {
                                 sizes="112px"
                             />
                         </Link>
-                        <span className="pill-badge text-emerald-400 text-[10px] py-0.5 px-2">
-                            <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
-                            Available
-                        </span>
+                        <button
+                            type="button"
+                            onClick={copyEmail}
+                            className="pill-badge text-emerald-400 text-[10px] py-0.5 px-2 cursor-pointer"
+                            title="Copy email address"
+                            aria-label="Copy email address"
+                        >
+                            <svg className="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="m22 7-10 7L2 7" />
+                            </svg>
+                            {copiedEmail ? 'Email Copied!' : 'Direct Email'}
+                        </button>
                     </div>
 
                     <div className="flex items-center gap-2">
