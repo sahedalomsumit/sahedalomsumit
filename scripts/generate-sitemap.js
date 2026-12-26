@@ -2,17 +2,19 @@ import { createClient } from '@supabase/supabase-js'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { loadEnvFile } from 'node:process'
 
-// Configuration (env vars take precedence; the public anon key fallback keeps local builds working)
+// Load .env for local builds; on CI/Netlify the env vars are already in process.env.
+try {
+  loadEnvFile()
+} catch {
+  // .env not present — rely on process.env.
+}
+
+// Configuration
 const SITE_URL = 'https://sahedalomsumit.com'
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  process.env.VITE_SUPABASE_URL ||
-  'https://zcfvrxvttbyhmemdyxfw.supabase.co'
-const SUPABASE_ANON_KEY =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  process.env.VITE_SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpjZnZyeHZ0dGJ5aG1lbWR5eGZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ2MzI5MDAsImV4cCI6MjA5MDIwODkwMH0.I4up28xh08dzrug3VQ28rMuEsfBq49mKji1DPlc71yU'
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
+const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const OUTPUT_FILE = path.join(__dirname, '../public/sitemap.xml')
@@ -34,7 +36,10 @@ const STATIC_ROUTES = [
 ]
 
 async function fetchProjectRoutes() {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return []
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    console.warn('Warning: NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY not set. Generating static routes only.')
+    return []
+  }
 
   try {
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
