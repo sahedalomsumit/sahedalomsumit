@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState, useRef } from 'react'
@@ -218,10 +219,14 @@ export default function Header() {
                     {/* Brand */}
                     <Link href="/" onClick={closeMenu} className="site-brand flex min-w-0 items-center gap-2 md:gap-3.5 group cursor-pointer z-[60]">
                         <div className="relative">
-                            <img
-                                className="sas-logo transition-transform duration-300 group-hover:scale-105 w-28 md:w-32"
+                            <Image
+                                className="sas-logo transition-transform duration-300 group-hover:scale-105 w-28 md:w-32 h-auto"
                                 src="/img/logo-sahed-alom-sumit.png"
                                 alt="Sahed Alom Sumit Official Logo"
+                                width={832}
+                                height={320}
+                                sizes="128px"
+                                priority
                             />
                             <div className="absolute -inset-1 rounded-lg bg-violet-500/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>
@@ -358,10 +363,13 @@ export default function Header() {
                 <div className="flex justify-between items-center w-full pb-4 border-b shrink-0" style={{ borderColor: 'var(--border)' }}>
                     <div className="flex items-center gap-2.5">
                         <Link href="/" onClick={closeMenu} className="group flex items-center gap-2">
-                            <img
-                                className="sas-logo w-24 xs:w-28 transition-transform duration-300 group-hover:scale-105"
+                            <Image
+                                className="sas-logo w-24 xs:w-28 h-auto transition-transform duration-300 group-hover:scale-105"
                                 src="/img/logo-sahed-alom-sumit.png"
                                 alt="Sahed Alom Sumit Official Logo"
+                                width={832}
+                                height={320}
+                                sizes="112px"
                             />
                         </Link>
                         <span className="pill-badge text-emerald-400 text-[10px] py-0.5 px-2">

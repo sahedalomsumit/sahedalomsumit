@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, useMemo, useRef } from "react";
+import Image from 'next/image'
 import Link from 'next/link'
 import RevealOnScroll from "../components/RevealOnScroll";
-import { useSEO } from "../hooks/useSEO";
 import ContactSection from "../components/ContactSection";
 import { submitBlueprintLead } from "../lib/supabase";
 import { getTurnstileToken } from "../lib/turnstile";
@@ -22,13 +22,6 @@ export default function Estimate() {
   const [projectName, setProjectName] = useState("");
   const [refNumber, setRefNumber] = useState("");
   const pdfRef = useRef();
-
-  useSEO({
-    title: "Project Estimate Calculator",
-    description:
-      "Get an instant project estimate for your web build. Transparent pricing at €30/h for high-end Webflow, WordPress, and Custom development.",
-    canonical: "/estimate",
-  });
 
   // Calculator Logic
   const estimateData = useMemo(() => {
@@ -500,7 +493,7 @@ export default function Estimate() {
             ref={pdfRef}
             className="w-[820px] bg-obsidian-950 text-white font-sans relative overflow-hidden"
             style={{
-              fontFamily: "'Inter', sans-serif",
+              fontFamily: "var(--font-inter), 'Inter', sans-serif",
               backgroundColor: "var(--bg)",
               color: "var(--text-main)",
               backgroundImage:
@@ -526,9 +519,13 @@ export default function Estimate() {
               {/* Header Grid */}
               <div className="grid grid-cols-[auto_1fr_auto] items-start justify-center gap-8 mb-9">
                 <div className="bg-accent rounded-xl w-[68px] h-[68px] flex items-center justify-center shadow-[0_0_28px_var(--accent-glow)]">
-                  <img
+                  <Image
                     src="/img/logo-sahed-alom-sumit.png"
                     alt="Logo"
+                    width={832}
+                    height={320}
+                    sizes="128px"
+                    priority
                     className="w-32 h-auto object-contain"
                   />
                 </div>

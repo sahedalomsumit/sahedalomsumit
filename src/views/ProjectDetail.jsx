@@ -1,88 +1,18 @@
-'use client';
-
-import { useState, useEffect } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { useParams } from 'next/navigation'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ContactSection from '../components/ContactSection'
 import ProjectGallery from '../components/ProjectGallery'
-import { fetchProjectBySlug, fetchAdjacentProjects } from '../lib/supabase'
-import { useSEO } from '../hooks/useSEO'
 
 export default function ProjectDetail({ initialProject = null, initialAdjacent = null }) {
-  const { slug } = useParams()
-  const [project, setProject] = useState(initialProject)
-  const [adjacent, setAdjacent] = useState(initialAdjacent || { prev: null, next: null })
-  const [loading, setLoading] = useState(!initialProject)
+  const project = initialProject
+  const adjacent = initialAdjacent || { prev: null, next: null }
   const isPlayStore = project?.liveUrl?.startsWith('https://play.google.com/store/apps/')
   const isChromeStore = project?.liveUrl?.startsWith('https://chromewebstore.google.com/')
   const isGitHub = project?.liveUrl?.startsWith('https://github.com/')
 
-  useSEO({
-    title: project ? `${project.title} — Case Study` : 'Project Detail',
-    description: project ? project.shortDescription : 'Explore detailed project insights, design process, and technical implementation by Sahed Alom Sumit.',
-    canonical: `/work/${slug}`,
-    image: project?.thumbnailUrl || project?.thumbnail_url,
-  })
-
-  useEffect(() => {
-    if (initialProject && initialProject.slug === slug) {
-      setProject(initialProject)
-      setAdjacent(initialAdjacent || { prev: null, next: null })
-      setLoading(false)
-      return
-    }
-
-    let cancelled = false
-    async function loadData() {
-      setLoading(true)
-      try {
-        const projectData = await fetchProjectBySlug(slug)
-        if (!cancelled && projectData) {
-          setProject(projectData)
-          const adj = await fetchAdjacentProjects(slug)
-          if (!cancelled) setAdjacent(adj)
-        }
-      } catch (err) {
-        console.error('Error loading project detail:', err)
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-    loadData()
-    return () => {
-      cancelled = true
-    }
-  }, [slug, initialProject, initialAdjacent])
-
-  if (loading) {
-    return (
-      <section className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center py-20 flex flex-col items-center justify-center gap-3">
-          <div className="w-8 h-8 rounded-full border-2 border-violet-500 border-t-transparent animate-spin" />
-          <p className="font-mono text-xs text-violet-400 uppercase tracking-widest">
-            Loading Case Study...
-          </p>
-        </div>
-      </section>
-    )
-  }
-
   if (!project) {
-    return (
-      <section className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center max-w-md">
-          <h1 className="text-6xl font-heading font-black mb-4" style={{ color: 'var(--text-main)' }}>404</h1>
-          <p className="text-sm mb-6" style={{ color: 'var(--text-muted)' }}>Case study not found or currently unavailable.</p>
-          <Link
-            href="/work"
-            className="px-6 py-3 rounded-full bg-violet-600 text-white text-xs font-semibold uppercase tracking-wider shadow-lg shadow-violet-600/30"
-          >
-            Back to Selected Works
-          </Link>
-        </div>
-      </section>
-    )
+    return null
   }
 
   return (
@@ -158,12 +88,15 @@ export default function ProjectDetail({ initialProject = null, initialAdjacent =
           <RevealOnScroll>
             <div className="bento-card overflow-hidden relative border shadow-2xl mb-16 rounded-3xl"
                  style={{ borderColor: 'var(--border)' }}>
-              <img
+              <Image
                 src={project.thumbnailUrl}
                 alt={`${project.title} - Showcase Presentation`}
-                fetchpriority="high"
-                decoding="async"
-                className="object-contain w-full h-auto"
+                width={0}
+                height={0}
+                sizes="(min-width: 1280px) 1216px, 100vw"
+                priority
+                style={{ width: '100%', height: 'auto' }}
+                className="object-contain"
               />
             </div>
           </RevealOnScroll>
@@ -171,7 +104,7 @@ export default function ProjectDetail({ initialProject = null, initialAdjacent =
 
         {project.galleryUrls?.length > 0 && (
           <RevealOnScroll>
-            <ProjectGallery key={project.slug || slug} images={project.galleryUrls} title={project.title} />
+            <ProjectGallery key={project.slug} images={project.galleryUrls} title={project.title} />
           </RevealOnScroll>
         )}
 

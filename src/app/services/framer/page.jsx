@@ -1,5 +1,8 @@
 import FramerDevelopment from '../../../views/FramerDevelopment'
+import { fetchProjects } from '../../../lib/supabase'
 import { buildMetadata } from '../../../lib/seo'
+
+export const revalidate = 300
 
 export const metadata = buildMetadata({
   title: 'Framer Development',
@@ -8,6 +11,7 @@ export const metadata = buildMetadata({
   canonical: '/services/framer',
 })
 
-export default function Page() {
-  return <FramerDevelopment />
+export default async function Page() {
+  const projects = await fetchProjects()
+  return <FramerDevelopment projects={projects} />
 }

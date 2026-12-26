@@ -1,14 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import Image from 'next/image'
 import Link from 'next/link'
 import gsap from "gsap";
 import { TextPlugin } from "gsap/TextPlugin";
 import RevealOnScroll from "../components/RevealOnScroll";
 import ProjectCard from "../components/ProjectCard";
 import ContactSection from "../components/ContactSection";
-import { useSEO } from "../hooks/useSEO";
-import { fetchFeaturedProjects } from "../lib/supabase";
 
 gsap.registerPlugin(TextPlugin);
 
@@ -361,11 +360,9 @@ const journey = [
 ];
 
 export default function Home({ initialFeatured = [] }) {
-  const hasInitialFeatured = Array.isArray(initialFeatured) && initialFeatured.length > 0;
+  const featured = initialFeatured;
   const typewriterRef = useRef(null);
   const heroRef = useRef(null);
-  const [featured, setFeatured] = useState(initialFeatured);
-  const [loading, setLoading] = useState(!hasInitialFeatured);
   const [openCert, setOpenCert] = useState(null);
   const [openExp, setOpenExp] = useState(1);
   const [activeSkillTab, setActiveSkillTab] = useState(0);
@@ -381,36 +378,9 @@ export default function Home({ initialFeatured = [] }) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [activeReview]);
 
-  useSEO({
-    title: "Sahed Alom Sumit | Web Designer & Developer",
-    description:
-      "Sahed Alom Sumit is a Web Designer & Developer based in Helsinki, Finland. You bring the idea. I turn it into a digital product that works. 150+ digital projects delivered for founders, brands, and agencies worldwide.",
-    canonical: "/",
-  });
-
   useEffect(() => {
     let isMounted = true;
     let timerId = null;
-
-    async function loadFeatured() {
-      if (hasInitialFeatured) {
-        if (isMounted) setLoading(false);
-        return;
-      }
-      try {
-        const data = await fetchFeaturedProjects();
-        if (isMounted && data && data.length > 0) {
-          setFeatured(data);
-        }
-      } catch (err) {
-        console.error("Error loading featured projects:", err);
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
-      }
-    }
-    loadFeatured();
 
     // Hero GSAP Reveal
     gsap.set(".hero-el", { opacity: 0, y: 25 });
@@ -927,9 +897,12 @@ export default function Home({ initialFeatured = [] }) {
                         GitHub ↗
                       </a>
                     </div>
-                    <img
+                    <Image
                       src="/img/profile.jpg"
                       alt="Sahed Alom Sumit"
+                      width={2048}
+                      height={2048}
+                      sizes="(min-width: 1280px) 380px, (min-width: 768px) 40vw, 90vw"
                       className="mt-3 w-full h-auto rounded-xl object-contain object-center border"
                       style={{ borderColor: "var(--border)" }}
                     />
@@ -1514,11 +1487,14 @@ export default function Home({ initialFeatured = [] }) {
                         className="rounded-xl overflow-hidden border p-1 bg-black/20"
                         style={{ borderColor: "var(--border)" }}
                       >
-                        <img
+                        <Image
                           src={cert.img}
                           alt={`${cert.title} Verified Certificate`}
-                          className="w-full h-auto rounded-lg"
-                          loading="lazy"
+                          width={0}
+                          height={0}
+                          sizes="(min-width: 1024px) 640px, 100vw"
+                          style={{ width: "100%", height: "auto" }}
+                          className="rounded-lg"
                         />
                       </div>
                     )}
@@ -1572,20 +1548,11 @@ export default function Home({ initialFeatured = [] }) {
         </RevealOnScroll>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {loading ? (
-            <div className="md:col-span-2 text-center py-20 flex flex-col items-center justify-center gap-3">
-              <div className="w-8 h-8 rounded-full border-2 border-violet-500 border-t-transparent animate-spin" />
-              <p className="font-mono text-xs text-violet-400 uppercase tracking-widest">
-                Loading Featured Case Studies...
-              </p>
-            </div>
-          ) : (
-            featured.map((p, i) => (
-              <RevealOnScroll key={p.id || p.slug} delay={i * 0.08}>
-                <ProjectCard project={p} />
-              </RevealOnScroll>
-            ))
-          )}
+          {featured.map((p, i) => (
+            <RevealOnScroll key={p.id || p.slug} delay={i * 0.08}>
+              <ProjectCard project={p} />
+            </RevealOnScroll>
+          ))}
         </div>
       </section>
 
@@ -1695,7 +1662,14 @@ export default function Home({ initialFeatured = [] }) {
                               aria-label={`Open client review screenshot ${reviewImages.indexOf(imgSrc) + 1} full size`}
                               tabIndex={copyIndex > 0 ? -1 : undefined}
                             >
-                              <img src={imgSrc} alt={`5-star client review screenshot ${reviewImages.indexOf(imgSrc) + 1} for Sahed Alom Sumit`} loading="lazy" />
+                              <Image
+                                src={imgSrc}
+                                alt={`5-star client review screenshot ${reviewImages.indexOf(imgSrc) + 1} for Sahed Alom Sumit`}
+                                width={0}
+                                height={0}
+                                sizes="(min-width: 1024px) 260px, 42vw"
+                                style={{ width: "100%", height: "auto" }}
+                              />
                             </button>
                           ))}
                         </div>
@@ -1736,9 +1710,13 @@ export default function Home({ initialFeatured = [] }) {
           >
             ×
           </button>
-          <img
+          <Image
             src={activeReview}
             alt="Full-size 5-star client review for Sahed Alom Sumit"
+            width={0}
+            height={0}
+            sizes="(min-width: 1500px) 1500px, 94vw"
+            style={{ width: "auto", height: "auto" }}
             onClick={(event) => event.stopPropagation()}
           />
         </div>

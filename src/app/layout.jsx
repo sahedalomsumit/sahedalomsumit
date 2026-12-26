@@ -1,5 +1,6 @@
 import './globals.css'
 import Script from 'next/script'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import { ThemeProvider } from '../context/ThemeContext'
 import CustomCursor from '../components/CustomCursor'
 import Header from '../components/Header'
@@ -7,6 +8,20 @@ import Footer from '../components/Footer'
 import ScrollToTop from '../components/ScrollToTop'
 import ChatbotClient from '../components/ChatbotClient'
 import { BASE_TITLE, DEFAULT_DESCRIPTION, buildMetadata } from '../lib/seo'
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800', '900'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+})
 
 const { alternates: _alternates, robots: _robots, ...sharedMetadata } = buildMetadata({
   title: 'Sahed Alom Sumit | Web Designer & Developer',
@@ -53,17 +68,15 @@ const personSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://zcfvrxvttbyhmemdyxfw.supabase.co" />
         <link rel="preconnect" href="https://zcfvrxvttbyhmemdyxfw.supabase.co" crossOrigin="" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="selection:bg-violet-500 selection:text-white">
         <Script id="theme-init" strategy="beforeInteractive">

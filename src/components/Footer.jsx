@@ -1,6 +1,5 @@
-'use client';
-
 import React from "react";
+import Image from 'next/image'
 import Link from 'next/link'
 import packageMetadata from "../../package.json";
 
@@ -23,13 +22,12 @@ export default function Footer() {
         {/* Brand Column */}
         <div className="col-span-2 md:col-span-1 lg:col-span-1">
           <Link href="/" className="inline-block group">
-            <img
+            <Image
               src="/img/logo-sahed-alom-sumit.png"
               alt="Sahed Alom Sumit Transparent Logo"
-              width="128"
-              height="32"
-              loading="lazy"
-              decoding="async"
+              width={832}
+              height={320}
+              sizes="128px"
               className="sas-logo transition-transform duration-300 group-hover:scale-105 w-28 md:w-32 h-auto"
             />
           </Link>

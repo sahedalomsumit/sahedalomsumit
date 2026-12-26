@@ -1,5 +1,8 @@
 import LowNoCodeDevelopment from '../../../views/LowNoCodeDevelopment'
+import { fetchProjects } from '../../../lib/supabase'
 import { buildMetadata } from '../../../lib/seo'
+
+export const revalidate = 300
 
 export const metadata = buildMetadata({
   title: 'Low/No-Code Web Development',
@@ -8,6 +11,7 @@ export const metadata = buildMetadata({
   canonical: '/services/low-no-code-development',
 })
 
-export default function Page() {
-  return <LowNoCodeDevelopment />
+export default async function Page() {
+  const projects = await fetchProjects()
+  return <LowNoCodeDevelopment projects={projects} />
 }

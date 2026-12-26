@@ -1,9 +1,6 @@
-'use client';
-
 import Link from 'next/link'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ContactSection from '../components/ContactSection'
-import { useSEO } from '../hooks/useSEO'
 import TechIcon from '../components/TechIcon'
 
 const categories = [
@@ -152,12 +149,6 @@ const stats = [
 ]
 
 export default function Services() {
-  useSEO({
-    title: 'Web Design & Development Services',
-    description: `Web design and development services by Sahed Alom Sumit: UI/UX design, responsive websites in Webflow, WordPress, Framer and Kajabi, frontend and backend development, mobile apps, and AI-assisted workflows.`,
-    canonical: '/services',
-  })
-
   return (
     <>
       {/* Header */}

@@ -1,5 +1,8 @@
 import FullStackDevelopment from '../../../views/FullStackDevelopment'
+import { fetchProjects } from '../../../lib/supabase'
 import { buildMetadata } from '../../../lib/seo'
+
+export const revalidate = 300
 
 export const metadata = buildMetadata({
   title: 'Full-Stack Web Development',
@@ -8,6 +11,7 @@ export const metadata = buildMetadata({
   canonical: '/services/full-stack-development',
 })
 
-export default function Page() {
-  return <FullStackDevelopment />
+export default async function Page() {
+  const projects = await fetchProjects()
+  return <FullStackDevelopment projects={projects} />
 }

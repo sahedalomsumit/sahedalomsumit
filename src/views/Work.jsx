@@ -5,45 +5,12 @@ import Link from 'next/link'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ProjectCard from '../components/ProjectCard'
 import ContactSection from '../components/ContactSection'
-import { fetchProjects } from '../lib/supabase'
-import { useSEO } from '../hooks/useSEO'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export default function Work({ initialProjects = [] }) {
-  const hasInitialProjects = Array.isArray(initialProjects) && initialProjects.length > 0
-  const [projects, setProjects] = useState(initialProjects)
-  const [loading, setLoading] = useState(!hasInitialProjects)
+  const projects = initialProjects
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedTag, setSelectedTag] = useState('')
-
-  useSEO({
-    title: 'Selected Work & Case Studies',
-    description: `Explore selected work by Sahed Alom Sumit — digital products and case studies across Webflow, WordPress, Framer, Kajabi, React, Next.js, and mobile apps.`,
-    canonical: '/work',
-  })
-
-  useEffect(() => {
-    if (hasInitialProjects) {
-      setLoading(false)
-      return
-    }
-
-    let cancelled = false
-    async function loadProjects() {
-      try {
-        const data = await fetchProjects()
-        if (!cancelled && data) setProjects(data)
-      } catch (err) {
-        console.error('Error fetching projects:', err)
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-    loadProjects()
-    return () => {
-      cancelled = true
-    }
-  }, [hasInitialProjects])
 
   const allTags = useMemo(() => {
     return Array.from(new Set(projects.flatMap(p => p.tags || []))).sort()
@@ -96,7 +63,7 @@ export default function Work({ initialProjects = [] }) {
             </p>
 
             {/* Filter & Search Bar */}
-            {!loading && projects.length > 0 && (
+            {projects.length > 0 && (
               <div className="site-full-bleed-divider space-y-4 pt-2">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-4">
                   {/* Search Input */}
@@ -189,14 +156,7 @@ export default function Work({ initialProjects = [] }) {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 min-h-[50vh]">
-          {loading ? (
-            <div className="col-span-1 md:col-span-2 text-center py-24 flex flex-col items-center justify-center gap-3">
-              <div className="w-8 h-8 rounded-full border-2 border-violet-500 border-t-transparent animate-spin" />
-              <p className="font-mono text-xs text-violet-400 uppercase tracking-widest">
-                Fetching Project Database...
-              </p>
-            </div>
-          ) : filteredProjects.length > 0 ? (
+          {filteredProjects.length > 0 ? (
             filteredProjects.map((p, idx) => (
               <RevealOnScroll key={p.id || p.slug} delay={(idx % 2) * 0.08}>
                 <ProjectCard project={p} layout="grid" />

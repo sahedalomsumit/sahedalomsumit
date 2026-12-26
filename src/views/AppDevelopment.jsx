@@ -1,39 +1,17 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ProjectCard from '../components/ProjectCard'
 import ContactSection from '../components/ContactSection'
-import { fetchProjects } from '../lib/supabase'
-import { useSEO } from '../hooks/useSEO'
 import TechIcon from '../components/TechIcon'
 import HubNavigation from '../components/HubNavigation'
 
-export default function AppDevelopment() {
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
-
-  useSEO({
-    title: 'App Development & Tools',
-    description: `High-performance Android applications built with native Kotlin and cross-platform Flutter, plus custom Google Chrome extensions engineered to streamline workflows and elevate digital capabilities.`,
-    canonical: '/services/app-development',
-  })
-
-  useEffect(() => {
-    async function loadProjects() {
-      const data = await fetchProjects()
-      if (data) setProjects(data)
-      setLoading(false)
-    }
-    loadProjects()
-  }, [])
-
+export default function AppDevelopment({ projects = [] }) {
   const tags = ["App Development", "Flutter", "Kotlin", "Mobile", "Extension", "Chrome Extension"]
 
-  const filteredProjects = useMemo(() => {
-    return projects.filter(p => p.tags && p.tags.some(tag => tags.includes(tag)))
-  }, [projects, tags])
+  const filteredProjects = projects.filter((p) => p.tags && p.tags.some((tag) => tags.includes(tag)))
 
   const [activeTab, setActiveTab] = useState('android')
 
@@ -142,14 +120,7 @@ export default function AppDevelopment() {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-16">
-              {loading ? (
-                <div className="col-span-1 md:col-span-2 text-center py-20 border border-dashed border-white/10 rounded-2xl">
-                  <span className="font-mono text-emerald-500 uppercase tracking-widest text-xs flex items-center justify-center gap-2">
-                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
-                    Fetching_Builds...
-                  </span>
-                </div>
-              ) : filteredProjects.length > 0 ? (
+              {filteredProjects.length > 0 ? (
                 filteredProjects.slice(0, 4).map(p => (
                   <ProjectCard key={p.id || p.slug} project={p} layout="grid" />
                 ))

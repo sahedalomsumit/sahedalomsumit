@@ -1,5 +1,8 @@
 import KajabiDevelopment from '../../../views/KajabiDevelopment'
+import { fetchProjects } from '../../../lib/supabase'
 import { buildMetadata } from '../../../lib/seo'
+
+export const revalidate = 300
 
 export const metadata = buildMetadata({
   title: 'Kajabi Development',
@@ -8,6 +11,7 @@ export const metadata = buildMetadata({
   canonical: '/services/kajabi',
 })
 
-export default function Page() {
-  return <KajabiDevelopment />
+export default async function Page() {
+  const projects = await fetchProjects()
+  return <KajabiDevelopment projects={projects} />
 }

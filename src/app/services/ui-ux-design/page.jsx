@@ -1,5 +1,8 @@
 import UIUXDesign from '../../../views/UIUXDesign'
+import { fetchProjects } from '../../../lib/supabase'
 import { buildMetadata } from '../../../lib/seo'
+
+export const revalidate = 300
 
 export const metadata = buildMetadata({
   title: 'UI/UX Design',
@@ -8,6 +11,7 @@ export const metadata = buildMetadata({
   canonical: '/services/ui-ux-design',
 })
 
-export default function Page() {
-  return <UIUXDesign />
+export default async function Page() {
+  const projects = await fetchProjects()
+  return <UIUXDesign projects={projects} />
 }

@@ -29,12 +29,15 @@ export function mapProject(project) {
   }
 }
 
+// Columns needed to render project cards (keeps list payloads small).
+const PROJECT_CARD_COLUMNS = 'id, slug, title, short_description, industry, tags, thumbnail_url, live_url, is_featured, display_order'
+
 // Supabase query helpers (use these when Supabase is set up)
 export async function fetchProjects() {
   if (!supabase) return []
   const { data, error } = await supabase
     .from('projects')
-    .select('*')
+    .select(PROJECT_CARD_COLUMNS)
     .order('display_order', { ascending: true })
 
   if (error) { console.error('Error fetching projects:', error); return [] }
@@ -45,7 +48,7 @@ export async function fetchFeaturedProjects() {
   if (!supabase) return []
   const { data, error } = await supabase
     .from('projects')
-    .select('*')
+    .select(PROJECT_CARD_COLUMNS)
     .eq('is_featured', true)
     .order('display_order', { ascending: true })
 
@@ -86,11 +89,22 @@ export async function fetchAdjacentProjects(slug) {
   return { prev, next }
 }
 
+export async function fetchProjectSlugs() {
+  if (!supabase) return []
+  const { data, error } = await supabase
+    .from('projects')
+    .select('slug, created_at, updated_at')
+    .order('display_order', { ascending: true })
+
+  if (error) { console.error('Error fetching project slugs:', error); return [] }
+  return data
+}
+
 export async function fetchFaqs() {
   if (!supabase) return []
   const { data, error } = await supabase
     .from('faqs')
-    .select('*')
+    .select('id, topic, question, answer, display_order')
     .order('display_order', { ascending: true })
 
   if (error) { console.error('Error fetching faqs:', error); return [] }

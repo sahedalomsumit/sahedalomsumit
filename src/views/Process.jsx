@@ -5,7 +5,6 @@ import Link from 'next/link'
 import gsap from 'gsap'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ContactSection from '../components/ContactSection'
-import { useSEO } from '../hooks/useSEO'
 
 const designSteps = [
   { num: '01', badge: 'Discovery', color: 'emerald', title: 'Discovery & Strategic Problem Framing', desc: 'Deep dive into your business objectives, target audience dynamics, and core value proposition.', items: ['Kick-off alignment call', 'Project scope & milestone timeline', 'Competitive landscape analysis', 'User pain point mapping'] },
@@ -66,12 +65,6 @@ function ProcessStep({ step }) {
 
 export default function Process() {
   const [activeTab, setActiveTab] = useState('design')
-
-  useSEO({
-    title: 'Work Methodology & Engineering Process',
-    description: `A transparent, step-by-step breakdown of Sahed Alom Sumit's design methodology and scalable full-stack web engineering process.`,
-    canonical: '/process',
-  })
 
   const isDesign = activeTab === 'design'
 

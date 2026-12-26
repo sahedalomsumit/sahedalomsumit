@@ -67,7 +67,7 @@
 }
 
 html, body {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), "Inter", sans-serif;
   background-color: var(--bg);
   background-image: none;
   color: var(--text-main);
@@ -78,12 +78,12 @@ html, body {
 }
 
 h1, h2, h3, h4, .font-heading {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
   font-weight: 700;
 }
 
 .mono {
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 }
 
 /* Custom Scrollbar */
@@ -244,7 +244,7 @@ section > header h1,
 main > header h1 {
   margin: 0.9rem 0 1.2rem;
   color: var(--text-main);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
   font-size: clamp(3.15rem, 7vw, 7rem);
   font-weight: 800;
   line-height: 0.9;
@@ -671,7 +671,7 @@ main > header p + * {
   padding: 0.55rem 0.7rem !important;
   border-radius: 0 !important;
   color: var(--text-muted) !important;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
   font-size: 0.61rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.07em !important;
@@ -696,7 +696,7 @@ main > header p + * {
 .site-header-cta {
   padding: 0.75rem 1rem !important;
   box-shadow: none !important;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
   font-size: 0.62rem !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase;
@@ -819,7 +819,7 @@ main > header p + * {
   min-height: 1.4rem;
   margin-top: 1.15rem;
   color: var(--accent-light);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
   font-size: clamp(0.76rem, 1.5vw, 1rem);
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -864,7 +864,7 @@ main > header p + * {
   border: 1px solid var(--border);
   background: transparent;
   color: var(--text-main);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -930,7 +930,7 @@ main > header p + * {
 .home-hero-metric-sub {
   margin-top: 0.25rem;
   color: var(--text-dim);
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
   font-size: 0.56rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image'
 import { useRef, useState } from 'react'
 
 export default function ProjectGallery({ images, title }) {
@@ -80,15 +81,15 @@ export default function ProjectGallery({ images, title }) {
               target="_blank"
               rel="noopener noreferrer"
               tabIndex={index === activeIndex ? 0 : -1}
-              className="flex h-[65vh] min-h-64 max-h-[700px] items-center justify-center p-3 sm:p-6 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-violet-400"
+              className="relative flex h-[65vh] min-h-64 max-h-[700px] items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-violet-400"
               aria-label={`View ${title} screenshot ${index + 1} at full size (opens in a new tab)`}
             >
-              <img
+              <Image
                 src={url}
                 alt={`${title} — screenshot ${index + 1}`}
-                className="block w-full h-full object-contain"
-                loading="lazy"
-                decoding="async"
+                fill
+                sizes="(min-width: 1280px) 1216px, 100vw"
+                className="object-contain p-3 sm:p-6"
               />
             </a>
           </div>

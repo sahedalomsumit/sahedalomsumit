@@ -1,5 +1,4 @@
-'use client';
-
+import Image from 'next/image'
 import Link from 'next/link'
 
 export default function ProjectCard({ project, layout = 'grid' }) {
@@ -68,11 +67,12 @@ export default function ProjectCard({ project, layout = 'grid' }) {
 
         {/* Contain the complete image without cropping or hover zoom. */}
         <div className="w-full h-full overflow-hidden bg-black/20 flex items-center justify-center">
-          <img
+          <Image
             src={project.thumbnailUrl}
             alt={`${project.title} - ${project.industry || 'Web Design'} Project by Sahed Alom Sumit`}
-            className="object-contain w-full h-full"
-            loading="lazy"
+            fill
+            sizes="(min-width: 1024px) 45vw, (min-width: 768px) 50vw, 100vw"
+            className="object-contain"
           />
         </div>
       </div>

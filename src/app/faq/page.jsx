@@ -1,5 +1,8 @@
 import Faq from '../../views/Faq'
+import { fetchFaqs } from '../../lib/supabase'
 import { buildMetadata } from '../../lib/seo'
+
+export const revalidate = 300
 
 export const metadata = buildMetadata({
   title: 'Frequently Asked Questions & Answers',
@@ -8,6 +11,7 @@ export const metadata = buildMetadata({
   canonical: '/faq',
 })
 
-export default function Page() {
-  return <Faq />
+export default async function Page() {
+  const faqs = await fetchFaqs()
+  return <Faq initialFaqs={faqs} />
 }

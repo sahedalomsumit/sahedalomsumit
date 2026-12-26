@@ -1,13 +1,18 @@
 import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import ProjectDetail from '../../../views/ProjectDetail'
-import { fetchProjectBySlug, fetchAdjacentProjects } from '../../../lib/supabase'
+import { fetchProjectBySlug, fetchAdjacentProjects, fetchProjectSlugs } from '../../../lib/supabase'
 import { buildMetadata } from '../../../lib/seo'
 
-export const dynamic = 'force-dynamic'
+export const revalidate = 300
 
 // Deduplicate the Supabase lookup between generateMetadata and the page render.
 const getProject = cache((slug) => fetchProjectBySlug(slug))
+
+export async function generateStaticParams() {
+  const projects = await fetchProjectSlugs()
+  return projects.filter((project) => project?.slug).map((project) => ({ slug: project.slug }))
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params

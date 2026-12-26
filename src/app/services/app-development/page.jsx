@@ -1,5 +1,8 @@
 import AppDevelopment from '../../../views/AppDevelopment'
+import { fetchProjects } from '../../../lib/supabase'
 import { buildMetadata } from '../../../lib/seo'
+
+export const revalidate = 300
 
 export const metadata = buildMetadata({
   title: 'App Development & Tools',
@@ -8,6 +11,7 @@ export const metadata = buildMetadata({
   canonical: '/services/app-development',
 })
 
-export default function Page() {
-  return <AppDevelopment />
+export default async function Page() {
+  const projects = await fetchProjects()
+  return <AppDevelopment projects={projects} />
 }

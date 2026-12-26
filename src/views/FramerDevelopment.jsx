@@ -1,39 +1,14 @@
-'use client';
-
-import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ProjectCard from '../components/ProjectCard'
 import ContactSection from '../components/ContactSection'
-import { fetchProjects } from '../lib/supabase'
-import { useSEO } from '../hooks/useSEO'
 import TechIcon from '../components/TechIcon'
 import HubNavigation from '../components/HubNavigation'
 
-export default function FramerDevelopment() {
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
-
-  useSEO({
-    title: 'Framer Development',
-    description: 'Award-winning Framer websites crafted with fluid physics animations, dynamic CMS structures, and custom React code integrations by Sahed Alom Sumit.',
-    canonical: '/services/framer',
-  })
-
-  useEffect(() => {
-    async function loadProjects() {
-      const data = await fetchProjects()
-      if (data) setProjects(data)
-      setLoading(false)
-    }
-    loadProjects()
-  }, [])
-
+export default function FramerDevelopment({ projects = [] }) {
   const tags = ["Framer", "Webflow", "Web Design", "Web Development"]
 
-  const filteredProjects = useMemo(() => {
-    return projects.filter(p => p.tags && p.tags.some(tag => tags.includes(tag)))
-  }, [projects, tags])
+  const filteredProjects = projects.filter((p) => p.tags && p.tags.some((tag) => tags.includes(tag)))
 
   const deliverables = [
     'Pixel-perfect Figma to Framer translation',
@@ -124,14 +99,7 @@ export default function FramerDevelopment() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-16">
-              {loading ? (
-                <div className="col-span-1 md:col-span-2 text-center py-20 border border-dashed border-white/10 rounded-2xl">
-                  <span className="font-mono text-violet-500 uppercase tracking-widest text-xs flex items-center justify-center gap-2">
-                    <span className="w-2 h-2 bg-violet-500 rounded-full animate-ping" />
-                    Fetching_Builds...
-                  </span>
-                </div>
-              ) : filteredProjects.length > 0 ? (
+              {filteredProjects.length > 0 ? (
                 filteredProjects.slice(0, 4).map((p) => (
                   <ProjectCard key={p.id || p.slug} project={p} layout="grid" />
                 ))

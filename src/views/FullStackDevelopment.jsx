@@ -1,39 +1,17 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ProjectCard from '../components/ProjectCard'
 import ContactSection from '../components/ContactSection'
-import { fetchProjects } from '../lib/supabase'
-import { useSEO } from '../hooks/useSEO'
 import TechIcon from '../components/TechIcon'
 import HubNavigation from '../components/HubNavigation'
 
-export default function FullStackDevelopment() {
-  const [projects, setProjects] = useState([])
-  const [loading, setLoading] = useState(true)
-
-  useSEO({
-    title: 'Full-Stack Web Development',
-    description: `There's a moment in every project when a platform reaches its ceiling. You need a custom dashboard, a complex data flow, an integration that doesn't exist as a plugin. That's when you need someone who writes the architecture from scratch — frontend to backend, database to deployment.`,
-    canonical: '/services/full-stack-development',
-  })
-
-  useEffect(() => {
-    async function loadProjects() {
-      const data = await fetchProjects()
-      if (data) setProjects(data)
-      setLoading(false)
-    }
-    loadProjects()
-  }, [])
-
+export default function FullStackDevelopment({ projects = [] }) {
   const tags = ["Web Development", "React", "Next.js", "AI", "Automation"]
 
-  const filteredProjects = useMemo(() => {
-    return projects.filter(p => p.tags && p.tags.some(tag => tags.includes(tag)))
-  }, [projects, tags])
+  const filteredProjects = projects.filter((p) => p.tags && p.tags.some((tag) => tags.includes(tag)))
 
   const [activeTab, setActiveTab] = useState('frontend')
 
@@ -155,14 +133,7 @@ export default function FullStackDevelopment() {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-16">
-              {loading ? (
-                <div className="col-span-1 md:col-span-2 text-center py-20 border border-dashed border-white/10 rounded-2xl">
-                  <span className="font-mono text-emerald-500 uppercase tracking-widest text-xs flex items-center justify-center gap-2">
-                    <span className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
-                    Fetching_Builds...
-                  </span>
-                </div>
-              ) : filteredProjects.length > 0 ? (
+              {filteredProjects.length > 0 ? (
                 filteredProjects.slice(0, 4).map(p => (
                   <ProjectCard key={p.id || p.slug} project={p} layout="grid" />
                 ))

@@ -1,11 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useMemo } from 'react'
 import Link from 'next/link'
 import RevealOnScroll from '../components/RevealOnScroll'
 import ContactSection from '../components/ContactSection'
-import { fetchFaqs } from '../lib/supabase'
-import { useSEO } from '../hooks/useSEO'
 
 function FaqItem({ faq }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -62,31 +60,10 @@ function FaqItem({ faq }) {
   )
 }
 
-export default function Faq() {
-  const [faqs, setFaqs] = useState([])
-  const [loading, setLoading] = useState(true)
+export default function Faq({ initialFaqs = [] }) {
+  const faqs = initialFaqs || []
   const [activeTab, setActiveTab] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
-
-  useSEO({
-    title: 'Frequently Asked Questions & Answers',
-    description: `Answers to common questions about working with Sahed Alom Sumit on UI/UX design, Webflow, WordPress, React, mobile apps, AI-assisted workflows, and project timelines.`,
-    canonical: '/faq',
-  })
-
-  useEffect(() => {
-    async function loadFaqs() {
-      try {
-        const data = await fetchFaqs()
-        setFaqs(data || [])
-      } catch (err) {
-        console.error('Error fetching FAQs:', err)
-      } finally {
-        setLoading(false)
-      }
-    }
-    loadFaqs()
-  }, [])
 
   const topics = useMemo(() => {
     return ['All', ...new Set(faqs.map(f => f.topic || 'General').filter(Boolean))]
@@ -185,34 +162,25 @@ export default function Faq() {
           </header>
         </RevealOnScroll>
 
-        {loading ? (
-          <div className="text-center py-20 flex flex-col items-center justify-center gap-3">
-            <div className="w-8 h-8 rounded-full border-2 border-violet-500 border-t-transparent animate-spin" />
-            <p className="font-mono text-xs text-violet-400 uppercase tracking-widest">
-              Fetching Knowledge Base...
-            </p>
-          </div>
-        ) : (
-          <section id="faq-list" className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            {filteredFaqs.length > 0 ? (
-              filteredFaqs.map((faq, index) => (
-                <RevealOnScroll key={faq.id || index} delay={(index % 2) * 0.06}>
-                  <FaqItem faq={faq} />
-                </RevealOnScroll>
-              ))
-            ) : (
-              <div className="col-span-1 md:col-span-2 text-center py-16 border border-dashed rounded-3xl"
-                   style={{ borderColor: 'var(--border)', backgroundColor: 'var(--card-bg)' }}>
-                <p className="text-sm font-semibold mb-1" style={{ color: 'var(--text-main)' }}>
-                  No matching questions found
-                </p>
-                <p className="text-xs" style={{ color: 'var(--text-dim)' }}>
-                  Have a specific question? Reach out directly via WhatsApp or email.
-                </p>
-              </div>
-            )}
-          </section>
-        )}
+        <section id="faq-list" className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          {filteredFaqs.length > 0 ? (
+            filteredFaqs.map((faq, index) => (
+              <RevealOnScroll key={faq.id || index} delay={(index % 2) * 0.06}>
+                <FaqItem faq={faq} />
+              </RevealOnScroll>
+            ))
+          ) : (
+            <div className="col-span-1 md:col-span-2 text-center py-16 border border-dashed rounded-3xl"
+                 style={{ borderColor: 'var(--border)', backgroundColor: 'var(--card-bg)' }}>
+              <p className="text-sm font-semibold mb-1" style={{ color: 'var(--text-main)' }}>
+                No matching questions found
+              </p>
+              <p className="text-xs" style={{ color: 'var(--text-dim)' }}>
+                Have a specific question? Reach out directly via WhatsApp or email.
+              </p>
+            </div>
+          )}
+        </section>
       </main>
 
       <RevealOnScroll>

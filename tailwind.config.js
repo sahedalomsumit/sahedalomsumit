@@ -21,10 +21,10 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        heading: ['JetBrains Mono', 'monospace'],
-        display: ['JetBrains Mono', 'monospace'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['var(--font-inter)', 'Inter', 'sans-serif'],
+        heading: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        display: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
+        mono: ['var(--font-jetbrains-mono)', 'JetBrains Mono', 'monospace'],
       },
       animation: {
         'shimmer': 'shimmer 3s ease-in-out infinite',
